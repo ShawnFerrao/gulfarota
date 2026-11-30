@@ -98,14 +98,17 @@
     position:relative;overflow:hidden;display:flex;align-items:center;
     min-height:92vh;min-height:92svh;padding-block:clamp(4rem,9vw,6.5rem);
   }
-  .gas-registration .page-header-media{position:absolute;inset:0;z-index:0;}
+  .gas-registration .page-header-media{position:absolute !important;inset:0 !important;z-index:0 !important;overflow:hidden;}
   .gas-registration .page-header-media img{
-    position:absolute;top:-12%;left:0;width:100%;height:124%;object-fit:cover;object-position:center 60%;
+    position:absolute !important;top:-14% !important;left:0 !important;right:auto !important;bottom:auto !important;
+    width:100% !important;max-width:none !important;height:128% !important;object-fit:cover !important;object-position:center 55%;
     will-change:transform;
   }
   .gas-registration .page-header-media .scrim{
     position:absolute;inset:0;
-    background:linear-gradient(180deg,rgba(0,26,63,.82) 0%,rgba(0,26,63,.72) 45%,rgba(0,26,63,.88) 78%,rgba(0,26,63,.97) 100%);
+    background:
+      linear-gradient(100deg,rgba(0,15,36,.93) 0%,rgba(0,15,36,.8) 30%,rgba(0,15,36,.5) 58%,rgba(0,15,36,.6) 100%),
+      linear-gradient(180deg,rgba(0,15,36,.55) 0%,rgba(0,15,36,.3) 35%,rgba(0,15,36,.55) 75%,rgba(0,15,36,.92) 100%);
   }
   .gas-registration .page-header > .wrap{position:relative;z-index:1;will-change:transform,opacity;}
   .gas-registration .page-header h1{font-size:var(--fs-display-1);max-width:20ch;}
@@ -230,7 +233,7 @@
 <!-- ============ HERO / PAGE HEADER (parallax photo) ============ -->
 <section class="section page-header" id="RegHero">
   <div class="page-header-media" aria-hidden="true">
-    <img src="https://gulfaortasummit.com/wp-content/uploads/2026/11/Dubai-Sillu.jpg" alt="" loading="eager" data-fallback="hero">
+    <img src="https://gulfaortasummit.com/wp-content/uploads/2026/11/Dubai-Sillu-e1796068927888.webp" alt="" loading="eager" data-fallback="hero">
     <div class="scrim"></div>
   </div>
   <div class="wrap">
@@ -413,8 +416,8 @@
     var rect = hero.getBoundingClientRect();
     if (rect.bottom <= 0 || rect.top >= window.innerHeight) return;
     var progress = Math.max(0, -rect.top);
-    img.style.transform = 'translateY(' + (progress * 0.28) + 'px)';
-    content.style.transform = 'translateY(' + (progress * 0.14) + 'px)';
+    img.style.transform = 'translate3d(0,' + (progress * 0.35) + 'px,0)';
+    content.style.transform = 'translate3d(0,' + (progress * 0.16) + 'px,0)';
     content.style.opacity = String(Math.max(0, 1 - progress / (rect.height * 0.75)));
   }
 
