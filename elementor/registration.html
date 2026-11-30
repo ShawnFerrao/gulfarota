@@ -6,43 +6,25 @@
   No header/footer markup — those come from your global Elementor
   templates.
 
-  LAYOUT: a pinned, diagonally-panning scroll experience inspired by
-  adia.ae — each topic (Register, Fees, Categories, Policy, Register Now)
-  occupies its own full-viewport "cell" positioned on a virtual 2D plane
-  (alternating left/right), and as the visitor scrolls, a pinned stage
-  translates across that plane so the page visibly pans diagonally
-  between sections, not just straight up.
+  LAYOUT: a plain stacked page — Hero, Benefits, Fees, Categories,
+  Cancellation Policy and the closing CTA run top to bottom in normal
+  document flow. No pinning, no scroll-jacking, no side navigation.
 
-  This is reimplemented from scratch (no code/content copied from ADIA) and
-  deliberately does NOT hijack the mouse wheel / touch input the way some
-  "scroll-jacking" sites do. Instead it uses a standard, more robust and
-  accessible technique: a tall scroll "track" + a position:sticky "stage" +
-  a transform that's driven by the real, native scroll position (read via
-  getBoundingClientRect on scroll/resize, in a rAF loop). Visually it reads
-  identically to full scroll-jacking, but trackpad/touch/keyboard scrolling,
-  momentum scrolling and screen-reader linear reading all keep working
-  normally, because nothing ever calls preventDefault() on scroll input.
+  The only "movement" on the page lives in the Hero: a decorative
+  radial-glow + grid-line background layer uses background-attachment:
+  fixed, so it stays anchored to the viewport while the hero's own box
+  (and everything below it) scrolls normally over it — a classic,
+  JS-free parallax header. (Safari on iOS doesn't support fixed
+  background-attachment and will just scroll it normally with the
+  content — an acceptable, harmless degrade, not a broken state.)
 
-  Progressive enhancement: the default (no-JS / JS-blocked) layout is a
-  normal stacked page — the pin+pan effect is only switched on by JS after
-  it confirms the viewport is wide enough (>760px) to carry it well; narrow
-  / mobile viewports always get the plain stacked layout, matching how
-  this kind of effect is typically handled responsively.
-
-  COLOR STRATEGY: the entire page — hero, fees, categories, policy and the
-  closing CTA — shares one single ink-navy background, with no section
-  colour changes at all. This is deliberate: with the diagonal pin+pan
-  effect, any colour boundary between sections becomes visible mid-pan as
-  an ugly diagonal seam/cut (light section edge showing next to a dark
-  one). Removing every colour seam removes that artifact entirely. All
-  text, card fills, borders and accents below are tuned for this one dark
-  background (light text, brass-gold accents, translucent card panels)
-  rather than the light theme used on the rest of the site.
-
-  Note: position:sticky requires that no ancestor Elementor section/column
-  around this widget has overflow:hidden (or a transform) on it — if the
-  pin doesn't visually "stick" once live, check the parent section's
-  Advanced > overflow setting in Elementor.
+  COLOR STRATEGY: the entire page — hero, benefits, fees, categories,
+  policy and the closing CTA — shares one single ink-navy background,
+  with no section colour changes, matching the rest of the site's dark
+  registration theme. Text, card fills, borders and accents below are
+  tuned for this one dark background (light text, brass-gold accents,
+  translucent card panels) rather than the light theme used on the
+  rest of the site.
 
   Fee table and cancellation/refund policy are the real GAS 2027 figures.
   "Register Interest" / "Register Now" buttons point at the live Zoho
@@ -103,51 +85,51 @@
   .gas-registration .btn-line{border-color:rgba(244,246,248,.3) !important;color:var(--on-ink) !important;}
   .gas-registration .btn-line:hover{border-color:var(--brass) !important;color:var(--brass-soft) !important;}
 
-  /* ============ SIDE NAV — tracks current section ============ */
-  .gas-registration .page-nav{
-    position:fixed;z-index:40;right:clamp(1rem,2.6vw,2.25rem);top:50%;transform:translateY(-50%);
-    display:flex;flex-direction:column;gap:0;
-    background:rgba(0,26,63,.65);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-    border:1px solid rgba(244,246,248,.16);border-radius:100px;padding:.5rem .45rem;
-    box-shadow:0 14px 34px -20px rgba(0,0,0,.55);
+  /* ============ plain stacked sections ============ */
+  .gas-registration .section{
+    position:relative;padding-block:clamp(3.5rem,7vw,5.5rem);
   }
-  .gas-registration .page-nav__link{
-    display:flex;align-items:center;gap:.55rem;padding:.3rem .2rem;color:var(--on-ink-mist);
-    font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;
-  }
-  .gas-registration .page-nav__dot{width:6px;height:6px;border-radius:50%;background:rgba(244,246,248,.28);flex:none;transition:background .25s var(--ease),transform .25s var(--ease);}
-  .gas-registration .page-nav__label{
-    opacity:0;max-width:0;overflow:hidden;white-space:nowrap;transition:opacity .25s var(--ease),max-width .3s var(--ease);
-  }
-  .gas-registration .page-nav__link:hover .page-nav__label,
-  .gas-registration .page-nav__link.is-active .page-nav__label{opacity:1;max-width:9em;}
-  .gas-registration .page-nav__link:hover,
-  .gas-registration .page-nav__link.is-active{color:var(--on-ink);}
-  .gas-registration .page-nav__link.is-active .page-nav__dot{background:var(--brass-soft);transform:scale(1.5);}
+  .gas-registration .section > .wrap{position:relative;z-index:1;}
 
-  /* ============ default (no-JS / mobile): plain stacked sections ============ */
-  .gas-registration .scroll-track{position:relative;}
-  .gas-registration .scroll-stage{position:relative;}
-  .gas-registration .scroll-inner{position:relative;}
-  .gas-registration .scroll-section{
-    position:relative;display:flex;align-items:center;
-    min-height:100vh;min-height:100svh;padding-block:clamp(4rem,9vw,6.5rem);
+  /* ============ PARALLAX SCENE — decorative, Emirates Towers at dusk ============
+     Same technique/engine as the ARC home-page intro (GSAP + ScrollTrigger,
+     layers scrubbed at different yPercent speeds as the scene scrolls past),
+     reimplemented here in plain JS/SVG (no React/build step) to match this
+     site's self-contained single-file widget pattern. Purely decorative and
+     aria-hidden — the real, accessible heading/copy/CTAs live in the
+     .hero-content section right after it, exactly like ARC's structure. */
+  .gas-registration .parallax-scene{
+    position:relative;overflow:hidden;min-height:100vh;min-height:100svh;background:var(--ink);
   }
-  .gas-registration .scroll-section > .wrap{position:relative;z-index:1;}
+  .gas-registration .parallax-visuals{position:absolute;inset:0;height:120%;}
+  .gas-registration .parallax-layers{position:absolute;inset:0;overflow:hidden;}
+  .gas-registration .parallax-layer{position:absolute;inset:0;will-change:transform;pointer-events:none;}
+  .gas-registration .parallax-layer svg{position:absolute;inset:0;width:100%;height:100%;display:block;}
+  .gas-registration .parallax-title{
+    position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:0 1.5rem;
+  }
+  .gas-registration .parallax-title .eyebrow{margin-bottom:clamp(.6rem,1.6vw,1rem);}
+  .gas-registration .parallax-title .word{
+    font-family:"Newsreader",Georgia,serif;font-weight:600;color:var(--brass-soft);
+    font-size:clamp(2.6rem,9vw,7rem);line-height:1;letter-spacing:-.01em;
+    text-shadow:0 10px 40px rgba(0,0,0,.4);
+  }
+  .gas-registration .parallax-fade{
+    position:absolute;bottom:0;left:0;z-index:5;width:100%;height:22%;
+    background-image:linear-gradient(transparent,var(--ink));
+  }
+  @media (prefers-reduced-motion:reduce){
+    .gas-registration .parallax-layer{will-change:auto;}
+  }
+  @media (max-height:640px){
+    .gas-registration .parallax-scene{min-height:72vh;min-height:72svh;}
+  }
+  @media (max-width:600px){
+    .gas-registration .parallax-title .word{font-size:clamp(2rem,11vw,3.2rem);}
+  }
 
-  /* ============ pinned diagonal-pan mode (JS-enabled, enabled by .is-pinned-scroll) ============ */
-  .gas-registration.is-pinned-scroll .scroll-stage{
-    position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--ink);
-  }
-  .gas-registration.is-pinned-scroll .scroll-inner{
-    position:relative;height:100%;width:100%;will-change:transform;
-  }
-  .gas-registration.is-pinned-scroll .scroll-section{
-    position:absolute;top:0;left:0;width:100vw;height:100%;min-height:0;
-    padding-block:clamp(3rem,7vw,5rem);overflow-y:auto;-webkit-overflow-scrolling:touch;
-  }
-
-  /* ---- hero / page header ---- */
+  /* ---- hero content (real, accessible heading/copy/CTAs) ---- */
   .gas-registration .page-header h1{font-size:var(--fs-display-1);max-width:20ch;}
   .gas-registration .page-header .intro{margin-top:1.5rem;max-width:62ch;color:var(--on-ink-mist);font-size:1.05rem;}
   .gas-registration .page-header .btn-row{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2rem;}
@@ -158,7 +140,7 @@
   .gas-registration .scroll-hint{
     display:inline-flex;align-items:center;gap:.6em;margin-top:clamp(2.5rem,6vw,4rem);
     font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;
-    color:var(--brass-soft);cursor:pointer;background:none;border:0;padding:0;
+    color:var(--brass-soft);cursor:pointer;
   }
   .gas-registration .scroll-hint__notch{
     width:28px;height:28px;border-radius:50%;border:1px solid rgba(227,190,122,.5);
@@ -250,7 +232,6 @@
   .gas-registration .btn-row{display:flex;flex-wrap:wrap;gap:1rem;}
 
   @media (max-width:980px){
-    .gas-registration .page-nav{display:none;}
     .gas-registration .cat-grid{grid-template-columns:repeat(2,1fr);}
     .gas-registration .policy-list{grid-template-columns:1fr;}
   }
@@ -262,323 +243,297 @@
   }
 </style>
 
-<!-- ============ SIDE NAV ============ -->
-<nav class="page-nav" id="GasRegNav" aria-label="Registration page sections">
-  <a href="#RegHero" class="page-nav__link is-active" data-target="RegHero"><span class="page-nav__dot"></span><span class="page-nav__label">Register</span></a>
-  <a href="#RegBenefits" class="page-nav__link" data-target="RegBenefits"><span class="page-nav__dot"></span><span class="page-nav__label">Benefits</span></a>
-  <a href="#RegFees" class="page-nav__link" data-target="RegFees"><span class="page-nav__dot"></span><span class="page-nav__label">Fees</span></a>
-  <a href="#RegCategories" class="page-nav__link" data-target="RegCategories"><span class="page-nav__dot"></span><span class="page-nav__label">Categories</span></a>
-  <a href="#RegPolicy" class="page-nav__link" data-target="RegPolicy"><span class="page-nav__dot"></span><span class="page-nav__label">Cancellation policy</span></a>
-  <a href="#RegCta" class="page-nav__link" data-target="RegCta"><span class="page-nav__dot"></span><span class="page-nav__label">Register now</span></a>
-</nav>
+<!-- ============ PARALLAX SCENE (decorative) ============ -->
+<section class="parallax-scene" data-parallax-scene aria-hidden="true">
+  <div class="parallax-visuals">
+    <div class="parallax-layers" data-parallax-layers>
 
-<div class="scroll-track" id="GasRegTrack">
-  <div class="scroll-stage" id="GasRegStage">
-    <div class="scroll-inner" id="GasRegInner">
+      <!-- Layer 1 — dusk sky + stars (slowest) -->
+      <div class="parallax-layer" data-parallax-layer="1">
+        <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice">
+          <defs>
+            <linearGradient id="regSky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#00102A"/>
+              <stop offset=".45" stop-color="#001A3F"/>
+              <stop offset=".72" stop-color="#4A3B20"/>
+              <stop offset=".86" stop-color="#8A6A30"/>
+              <stop offset="1" stop-color="#E3BE7A"/>
+            </linearGradient>
+            <radialGradient id="regGlow" cx=".5" cy=".5" r=".5">
+              <stop offset="0" stop-color="#F2DBA8" stop-opacity=".85"/>
+              <stop offset=".4" stop-color="#E3BE7A" stop-opacity=".35"/>
+              <stop offset="1" stop-color="#E3BE7A" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect x="0" y="-200" width="1600" height="1200" fill="url(#regSky)"/>
+          <circle cx="840" cy="760" r="360" fill="url(#regGlow)"/>
+          <circle cx="840" cy="760" r="96" fill="#F6EFD8" opacity=".9"/>
+          <circle cx="34.6" cy="64.8" r="1.86" fill="#F4F6F8" opacity="0.64"/><circle cx="497.9" cy="111.2" r="0.79" fill="#F4F6F8" opacity="0.63"/><circle cx="1077.4" cy="14.3" r="1.5" fill="#F4F6F8" opacity="0.72"/><circle cx="1138.5" cy="105.3" r="2.02" fill="#F4F6F8" opacity="0.41"/><circle cx="242.1" cy="58.9" r="1.68" fill="#F4F6F8" opacity="0.33"/><circle cx="573.1" cy="190.0" r="2.24" fill="#F4F6F8" opacity="0.58"/><circle cx="1564.2" cy="391.9" r="2.01" fill="#F4F6F8" opacity="0.51"/><circle cx="40.3" cy="204.2" r="1.37" fill="#F4F6F8" opacity="0.5"/><circle cx="8.2" cy="256.5" r="1.45" fill="#F4F6F8" opacity="0.27"/><circle cx="1416.0" cy="177.2" r="0.91" fill="#F4F6F8" opacity="0.56"/><circle cx="8.9" cy="173.7" r="2.1" fill="#F4F6F8" opacity="0.79"/><circle cx="404.0" cy="171.7" r="1.97" fill="#F4F6F8" opacity="0.45"/><circle cx="111.7" cy="121.3" r="2.25" fill="#F4F6F8" opacity="0.26"/><circle cx="226.3" cy="397.4" r="2.18" fill="#F4F6F8" opacity="0.25"/><circle cx="1313.1" cy="381.8" r="1.18" fill="#F4F6F8" opacity="0.36"/><circle cx="1014.3" cy="154.4" r="1.12" fill="#F4F6F8" opacity="0.43"/><circle cx="701.7" cy="261.3" r="1.18" fill="#F4F6F8" opacity="0.6"/><circle cx="98.8" cy="406.8" r="1.38" fill="#F4F6F8" opacity="0.76"/><circle cx="1.2" cy="385.6" r="2.26" fill="#F4F6F8" opacity="0.38"/><circle cx="997.7" cy="298.6" r="1.39" fill="#F4F6F8" opacity="0.43"/><circle cx="123.6" cy="223.1" r="1.81" fill="#F4F6F8" opacity="0.71"/><circle cx="1507.3" cy="351.2" r="2.13" fill="#F4F6F8" opacity="0.35"/><circle cx="939.9" cy="15.3" r="1.09" fill="#F4F6F8" opacity="0.55"/><circle cx="589.6" cy="99.5" r="1.42" fill="#F4F6F8" opacity="0.52"/><circle cx="1486.2" cy="116.0" r="0.88" fill="#F4F6F8" opacity="0.74"/><circle cx="1101.9" cy="32.8" r="1.2" fill="#F4F6F8" opacity="0.68"/><circle cx="1351.2" cy="260.1" r="2.08" fill="#F4F6F8" opacity="0.45"/><circle cx="737.2" cy="44.6" r="2.12" fill="#F4F6F8" opacity="0.61"/><circle cx="1165.0" cy="41.0" r="1.11" fill="#F4F6F8" opacity="0.25"/>
+        </svg>
+      </div>
 
-      <!-- ============ HERO / PAGE HEADER ============ -->
-      <section class="scroll-section page-header" id="RegHero">
-        <div class="wrap">
+      <!-- Layer 2 — distant Dubai skyline silhouette -->
+      <div class="parallax-layer" data-parallax-layer="2">
+        <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice">
+          <g fill="#071428">
+            <rect x="0" y="770" width="60" height="230"/>
+            <rect x="80" y="820" width="46" height="180"/>
+            <rect x="150" y="760" width="54" height="240"/>
+            <rect x="230" y="840" width="40" height="160"/>
+            <rect x="300" y="790" width="58" height="210"/>
+            <rect x="1060" y="800" width="50" height="200"/>
+            <rect x="1130" y="850" width="42" height="150"/>
+            <rect x="1190" y="770" width="60" height="230"/>
+            <rect x="1270" y="830" width="44" height="170"/>
+            <rect x="1340" y="790" width="56" height="210"/>
+            <rect x="1420" y="840" width="48" height="160"/>
+            <rect x="1500" y="800" width="60" height="200"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Layer 3 — Emirates Towers -->
+      <div class="parallax-layer" data-parallax-layer="3">
+        <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice">
+          <defs>
+            <linearGradient id="regTowerA" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#F2DBA8"/>
+              <stop offset=".35" stop-color="#8A6A30"/>
+              <stop offset="1" stop-color="#050C1C"/>
+            </linearGradient>
+            <linearGradient id="regTowerB" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#E3BE7A"/>
+              <stop offset=".4" stop-color="#5A4A24"/>
+              <stop offset="1" stop-color="#050C1C"/>
+            </linearGradient>
+          </defs>
+          <!-- Office Tower (taller) -->
+          <polygon points="712,950 808,950 788,168 766,118 732,168" fill="url(#regTowerA)"/>
+          <!-- Hotel Tower (shorter, wider) -->
+          <polygon points="836,950 962,950 934,318 910,276 864,318" fill="url(#regTowerB)"/>
+          <line x1="734" y1="170" x2="718" y2="948" stroke="#F2DBA8" stroke-width="2" opacity=".55"/>
+          <line x1="868" y1="320" x2="844" y2="948" stroke="#F2DBA8" stroke-width="2" opacity=".45"/>
+        </svg>
+      </div>
+
+      <!-- Layer 4 — decorative title wordmark -->
+      <div class="parallax-layer" data-parallax-layer="4">
+        <div class="parallax-title">
           <p class="eyebrow">GAS 2027 | Official registration</p>
-          <h1>Join the Global Aortic &amp; Cardiovascular Community.</h1>
-          <p class="intro">Secure your place at the Gulf Aorta Summit 2027, an international scientific platform bringing together distinguished global faculty, leading specialists, and innovators in aortic, cardiovascular, and vascular medicine. Experience world-class scientific exchange, advanced clinical insights, emerging technologies, and meaningful professional connections within an exceptional international community.</p>
-          <div class="btn-row">
-            <a class="btn btn-gold" href="https://maarefahmgt.zohobackstage.com/GulfAortaSummit#/tickets?lang=en" target="_blank" rel="noreferrer noopener">Become an Official GAS Member</a>
-            <a class="btn btn-line" href="mailto:info@gulfaorta.com?subject=GAS%202027%20—%20Registration%20Enquiry">Ask a Question</a>
-          </div>
-          <p class="hero-tagline">Your Registration. Your Recognition. Your Global Network.</p>
-          <button type="button" class="scroll-hint" id="GasRegHint"><span class="scroll-hint__notch"></span>Discover member benefits</button>
+          <span class="word">Gulf Aorta Summit</span>
         </div>
-      </section>
+      </div>
 
-      <!-- ============ BENEFITS ============ -->
-      <section class="scroll-section" id="RegBenefits">
-        <div class="wrap">
-          <div class="section-head">
-            <p class="eyebrow">Benefits &amp; opportunities</p>
-            <h2>What your registration unlocks.</h2>
-          </div>
-          <div class="cat-grid cat-grid--benefits">
-            <div class="cat-card">
-              <h3>Global Networking &amp; Scientific Presence</h3>
-              <p>Connect with internationally renowned experts, exchange clinical expertise, and gain opportunities to present your scientific work on a global platform.</p>
-            </div>
-            <div class="cat-card">
-              <h3>International CME Accreditation</h3>
-              <p>Earn accredited Continuing Medical Education (CME) credits and advance your professional development.</p>
-            </div>
-            <div class="cat-card">
-              <h3>International Fellowship Opportunities</h3>
-              <p>Selected abstract presenters may qualify for exclusive international aortic fellowship opportunities at leading vascular centres in Germany and Egypt, offering valuable clinical exposure and professional advancement.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ============ FEES ============ -->
-      <section class="scroll-section" id="RegFees">
-        <div class="wrap">
-          <div class="section-head">
-            <p class="eyebrow">Registration fees</p>
-            <h2>Choose the category that fits you.</h2>
-            <p class="kicker">Take advantage of Early Bird rates before they close. All fees cover full two-day access to the scientific programme, workshops, exhibition and poster area, including coffee breaks and refreshments.</p>
-          </div>
-          <a class="fee-addon" href="https://ae.sajilni.com/event/page.html?id=323&amp;accessToken=2425b5ef609dc81&amp;autoBuyClick=1" target="_blank" rel="noreferrer noopener">
-            <div>
-              <span class="fee-addon-label">Optional add-on workshop · 29 Jan</span>
-              <span class="fee-addon-title">Thoracic Ultrasound &amp; Procedures</span>
-            </div>
-            <div class="fee-addon-right">
-              <span class="fee-addon-price">AED 1,900</span>
-              <span class="fee-card-cta">Register<svg viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            </div>
-          </a>
-          <div class="fee-card-grid">
-            <a class="fee-card is-featured" href="https://ae.sajilni.com/event/page.html?id=323&amp;accessToken=1d211b57be9b5a0&amp;autoBuyClick=1" target="_blank" rel="noreferrer noopener">
-              <span class="fee-card-kicker">Most registrations</span>
-              <h3>Physicians / Doctors</h3>
-              <div class="fee-price-row">
-                <div class="fee-price-primary"><span class="amt">AED 515</span><span class="badge-early">Early Bird</span></div>
-                <span class="fee-price-secondary">AED 705 from 14 Dec 2026</span>
-              </div>
-              <span class="fee-card-cta">Register<svg viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            </a>
-            <a class="fee-card" href="https://ae.sajilni.com/event/page.html?id=323&amp;accessToken=1b25b5efb42bbdc&amp;autoBuyClick=1" target="_blank" rel="noreferrer noopener">
-              <h3>Health Professional</h3>
-              <div class="fee-price-row">
-                <div class="fee-price-primary"><span class="amt">AED 440</span><span class="badge-early">Early Bird</span></div>
-                <span class="fee-price-secondary">AED 575 from 14 Dec 2026</span>
-              </div>
-              <span class="fee-card-cta">Register<svg viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            </a>
-            <a class="fee-card" href="https://ae.sajilni.com/event/page.html?id=323&amp;accessToken=c25b5f02b67386&amp;autoBuyClick=1" target="_blank" rel="noreferrer noopener">
-              <h3>Nurses / Students / Residents</h3>
-              <div class="fee-price-row">
-                <div class="fee-price-primary"><span class="amt">AED 330</span></div>
-                <span class="fee-price-secondary">Regular fee</span>
-              </div>
-              <span class="fee-card-cta">Register<svg viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            </a>
-            <div class="fee-card is-muted">
-              <h3>Physicians <span class="mono">(Onsite)</span></h3>
-              <div class="fee-price-row">
-                <div class="fee-price-primary"><span class="amt">AED 1,050</span></div>
-              </div>
-              <span class="fee-card-note">Payable onsite — not available online</span>
-            </div>
-          </div>
-          <p class="fee-note">Rates shown are in UAE Dirhams (AED) and exclude 5% VAT. Early Bird pricing runs 23 Nov – 13 Dec 2026. Registration fee is waived for invited speakers.</p>
-        </div>
-      </section>
-
-      <!-- ============ CATEGORIES ============ -->
-      <section class="scroll-section" id="RegCategories">
-        <div class="wrap">
-          <div class="section-head">
-            <p class="eyebrow">Who's registering</p>
-            <h2>Built for every role at GAS 2027.</h2>
-            <p class="kicker">Whichever category applies to you, every pass covers full two-day access to the scientific programme, exhibition and poster area, including coffee breaks and refreshments.</p>
-          </div>
-          <div class="cat-grid">
-            <div class="cat-card">
-              <h3>Doctors / HCPs</h3>
-              <span class="price">From AED 515 · Early Bird</span>
-              <p>Full two-day access to the scientific programme, workshops, exhibition and poster area, including coffee breaks and refreshments.</p>
-            </div>
-            <div class="cat-card">
-              <h3>Residents &amp; Allied Health Professionals</h3>
-              <span class="price">From AED 440 · Early Bird</span>
-              <p>Full two-day access to the scientific programme, exhibition and poster area, including coffee breaks and refreshments.</p>
-            </div>
-            <div class="cat-card">
-              <h3>Trainees &amp; Students</h3>
-              <span class="price">From AED 330</span>
-              <p>Full two-day access to the scientific programme, exhibition and poster area, including coffee breaks and refreshments.</p>
-            </div>
-            <div class="cat-card">
-              <h3>Onsite Registration</h3>
-              <span class="price">From AED 1,050</span>
-              <p>For delegates registering on the day. Full two-day access to the scientific programme, exhibition and poster area, including coffee breaks and refreshments.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ============ CANCELLATION & REFUND ============ -->
-      <section class="scroll-section" id="RegPolicy">
-        <div class="wrap">
-          <div class="section-head">
-            <p class="eyebrow">Terms</p>
-            <h2>Cancellation and refund policy.</h2>
-          </div>
-          <div class="policy-list">
-            <div class="policy-item"><span class="mark">→</span><p>Everyone attending the conference must register and pay the registration fees.</p></div>
-            <div class="policy-item"><span class="mark">→</span><p>This rule does not apply to invited speakers, as the registration fee is waived for them.</p></div>
-            <div class="policy-item"><span class="mark">→</span><p>We ensure that delegates wishing to cancel and refund their registration fees are well aware of the process.</p></div>
-            <div class="policy-item"><span class="mark">→</span><p>Cancellations received 30 days prior to the event will receive a refund of the registration fees, less an administration charge of 30% of the conference fees.</p></div>
-            <div class="policy-item"><span class="mark">→</span><p>Registration cancellations must be notified in writing by email to <a href="mailto:info@gulfaorta.com">info@gulfaorta.com</a>.</p></div>
-            <div class="policy-item"><span class="mark">→</span><p>Cancellations made after this window, as well as 'no shows', are not eligible for a refund.</p></div>
-            <div class="policy-item"><span class="mark">→</span><p>Refunds will be processed one month after the event completion date.</p></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ============ CLOSING CTA ============ -->
-      <section class="scroll-section cta-band" id="RegCta">
-        <div class="wrap">
-          <div>
-            <p class="eyebrow">Global experience | Professional connections</p>
-            <h2>Explore. Connect. Advance.</h2>
-            <p>Be part of an international gathering of distinguished faculty, innovative technologies, and leading minds shaping the future of aortic and cardiovascular care. Discover the full scientific programme, faculty announcements, and registration updates through the official GAS website and social media platforms.</p>
-            <p class="cta-contact-note">For registration assistance and further information, our GAS team is available 24/7.</p>
-          </div>
-          <div class="btn-row">
-            <a class="btn btn-gold" href="https://maarefahmgt.zohobackstage.com/GulfAortaSummit#/tickets?lang=en" target="_blank" rel="noreferrer noopener">Register Now</a>
-          </div>
-        </div>
-      </section>
+      <!-- Layer 5 — foreground ground (fastest) -->
+      <div class="parallax-layer" data-parallax-layer="5">
+        <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice">
+          <path d="M0 940C260 918 480 934 760 924C1020 912 1260 932 1600 918V1000H0Z" fill="#001A3F"/>
+        </svg>
+      </div>
 
     </div>
+    <div class="parallax-fade" aria-hidden="true"></div>
   </div>
-</div>
+</section>
+<noscript><style>.gas-registration .parallax-scene{display:none;}</style></noscript>
+
+<!-- ============ HERO CONTENT (real, accessible) ============ -->
+<section class="section page-header" id="RegHero">
+  <div class="wrap">
+    <p class="eyebrow">GAS 2027 | Official registration</p>
+    <h1>Join the Global Aortic &amp; Cardiovascular Community.</h1>
+    <p class="intro">Secure your place at the Gulf Aorta Summit 2027, an international scientific platform bringing together distinguished global faculty, leading specialists, and innovators in aortic, cardiovascular, and vascular medicine. Experience world-class scientific exchange, advanced clinical insights, emerging technologies, and meaningful professional connections within an exceptional international community.</p>
+    <div class="btn-row">
+      <a class="btn btn-gold" href="https://maarefahmgt.zohobackstage.com/GulfAortaSummit#/tickets?lang=en" target="_blank" rel="noreferrer noopener">Become an Official GAS Member</a>
+      <a class="btn btn-line" href="mailto:info@gulfaorta.com?subject=GAS%202027%20—%20Registration%20Enquiry">Ask a Question</a>
+    </div>
+    <p class="hero-tagline">Your Registration. Your Recognition. Your Global Network.</p>
+    <a href="#RegBenefits" class="scroll-hint"><span class="scroll-hint__notch"></span>Discover member benefits</a>
+  </div>
+</section>
+
+<!-- ============ BENEFITS ============ -->
+<section class="section" id="RegBenefits">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Benefits &amp; opportunities</p>
+      <h2>What your registration unlocks.</h2>
+    </div>
+    <div class="cat-grid cat-grid--benefits">
+      <div class="cat-card">
+        <h3>Global Networking &amp; Scientific Presence</h3>
+        <p>Connect with internationally renowned experts, exchange clinical expertise, and gain opportunities to present your scientific work on a global platform.</p>
+      </div>
+      <div class="cat-card">
+        <h3>International CME Accreditation</h3>
+        <p>Earn accredited Continuing Medical Education (CME) credits and advance your professional development.</p>
+      </div>
+      <div class="cat-card">
+        <h3>International Fellowship Opportunities</h3>
+        <p>Selected abstract presenters may qualify for exclusive international aortic fellowship opportunities at leading vascular centres in Germany and Egypt, offering valuable clinical exposure and professional advancement.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEES ============ -->
+<section class="section" id="RegFees">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Registration fees</p>
+      <h2>Choose the category that fits you.</h2>
+      <p class="kicker">Take advantage of Early Bird rates before they close. All fees cover full two-day access to the scientific programme, workshops, exhibition and poster area, including coffee breaks and refreshments.</p>
+    </div>
+    <a class="fee-addon" href="https://ae.sajilni.com/event/page.html?id=323&amp;accessToken=2425b5ef609dc81&amp;autoBuyClick=1" target="_blank" rel="noreferrer noopener">
+      <div>
+        <span class="fee-addon-label">Optional add-on workshop · 29 Jan</span>
+        <span class="fee-addon-title">Thoracic Ultrasound &amp; Procedures</span>
+      </div>
+      <div class="fee-addon-right">
+        <span class="fee-addon-price">AED 1,900</span>
+        <span class="fee-card-cta">Register<svg viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </div>
+    </a>
+    <div class="fee-card-grid">
+      <a class="fee-card is-featured" href="https://ae.sajilni.com/event/page.html?id=323&amp;accessToken=1d211b57be9b5a0&amp;autoBuyClick=1" target="_blank" rel="noreferrer noopener">
+        <span class="fee-card-kicker">Most registrations</span>
+        <h3>Physicians / Doctors</h3>
+        <div class="fee-price-row">
+          <div class="fee-price-primary"><span class="amt">AED 515</span><span class="badge-early">Early Bird</span></div>
+          <span class="fee-price-secondary">AED 705 from 14 Dec 2026</span>
+        </div>
+        <span class="fee-card-cta">Register<svg viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+      <a class="fee-card" href="https://ae.sajilni.com/event/page.html?id=323&amp;accessToken=1b25b5efb42bbdc&amp;autoBuyClick=1" target="_blank" rel="noreferrer noopener">
+        <h3>Health Professional</h3>
+        <div class="fee-price-row">
+          <div class="fee-price-primary"><span class="amt">AED 440</span><span class="badge-early">Early Bird</span></div>
+          <span class="fee-price-secondary">AED 575 from 14 Dec 2026</span>
+        </div>
+        <span class="fee-card-cta">Register<svg viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+      <a class="fee-card" href="https://ae.sajilni.com/event/page.html?id=323&amp;accessToken=c25b5f02b67386&amp;autoBuyClick=1" target="_blank" rel="noreferrer noopener">
+        <h3>Nurses / Students / Residents</h3>
+        <div class="fee-price-row">
+          <div class="fee-price-primary"><span class="amt">AED 330</span></div>
+          <span class="fee-price-secondary">Regular fee</span>
+        </div>
+        <span class="fee-card-cta">Register<svg viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+      <div class="fee-card is-muted">
+        <h3>Physicians <span class="mono">(Onsite)</span></h3>
+        <div class="fee-price-row">
+          <div class="fee-price-primary"><span class="amt">AED 1,050</span></div>
+        </div>
+        <span class="fee-card-note">Payable onsite — not available online</span>
+      </div>
+    </div>
+    <p class="fee-note">Rates shown are in UAE Dirhams (AED) and exclude 5% VAT. Early Bird pricing runs 23 Nov – 13 Dec 2026. Registration fee is waived for invited speakers.</p>
+  </div>
+</section>
+
+<!-- ============ CATEGORIES ============ -->
+<section class="section" id="RegCategories">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Who's registering</p>
+      <h2>Built for every role at GAS 2027.</h2>
+      <p class="kicker">Whichever category applies to you, every pass covers full two-day access to the scientific programme, exhibition and poster area, including coffee breaks and refreshments.</p>
+    </div>
+    <div class="cat-grid">
+      <div class="cat-card">
+        <h3>Doctors / HCPs</h3>
+        <span class="price">From AED 515 · Early Bird</span>
+        <p>Full two-day access to the scientific programme, workshops, exhibition and poster area, including coffee breaks and refreshments.</p>
+      </div>
+      <div class="cat-card">
+        <h3>Residents &amp; Allied Health Professionals</h3>
+        <span class="price">From AED 440 · Early Bird</span>
+        <p>Full two-day access to the scientific programme, exhibition and poster area, including coffee breaks and refreshments.</p>
+      </div>
+      <div class="cat-card">
+        <h3>Trainees &amp; Students</h3>
+        <span class="price">From AED 330</span>
+        <p>Full two-day access to the scientific programme, exhibition and poster area, including coffee breaks and refreshments.</p>
+      </div>
+      <div class="cat-card">
+        <h3>Onsite Registration</h3>
+        <span class="price">From AED 1,050</span>
+        <p>For delegates registering on the day. Full two-day access to the scientific programme, exhibition and poster area, including coffee breaks and refreshments.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CANCELLATION & REFUND ============ -->
+<section class="section" id="RegPolicy">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Terms</p>
+      <h2>Cancellation and refund policy.</h2>
+    </div>
+    <div class="policy-list">
+      <div class="policy-item"><span class="mark">→</span><p>Everyone attending the conference must register and pay the registration fees.</p></div>
+      <div class="policy-item"><span class="mark">→</span><p>This rule does not apply to invited speakers, as the registration fee is waived for them.</p></div>
+      <div class="policy-item"><span class="mark">→</span><p>We ensure that delegates wishing to cancel and refund their registration fees are well aware of the process.</p></div>
+      <div class="policy-item"><span class="mark">→</span><p>Cancellations received 30 days prior to the event will receive a refund of the registration fees, less an administration charge of 30% of the conference fees.</p></div>
+      <div class="policy-item"><span class="mark">→</span><p>Registration cancellations must be notified in writing by email to <a href="mailto:info@gulfaorta.com">info@gulfaorta.com</a>.</p></div>
+      <div class="policy-item"><span class="mark">→</span><p>Cancellations made after this window, as well as 'no shows', are not eligible for a refund.</p></div>
+      <div class="policy-item"><span class="mark">→</span><p>Refunds will be processed one month after the event completion date.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CLOSING CTA ============ -->
+<section class="section cta-band" id="RegCta">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Global experience | Professional connections</p>
+      <h2>Explore. Connect. Advance.</h2>
+      <p>Be part of an international gathering of distinguished faculty, innovative technologies, and leading minds shaping the future of aortic and cardiovascular care. Discover the full scientific programme, faculty announcements, and registration updates through the official GAS website and social media platforms.</p>
+      <p class="cta-contact-note">For registration assistance and further information, our GAS team is available 24/7.</p>
+    </div>
+    <div class="btn-row">
+      <a class="btn btn-gold" href="https://maarefahmgt.zohobackstage.com/GulfAortaSummit#/tickets?lang=en" target="_blank" rel="noreferrer noopener">Register Now</a>
+    </div>
+  </div>
+</section>
 </div>
 
+<!-- Parallax scene engine — GSAP + ScrollTrigger (same libraries/technique as the ARC
+     home-page intro: layers scrubbed at different yPercent speeds as the scene scrolls
+     past). Loaded only for this widget; doesn't affect the rest of the page's scrolling. -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
 (function(){
-  var wrapper = document.querySelector('.gas-registration');
-  if (!wrapper) return;
+  var scene = document.querySelector('.gas-registration [data-parallax-scene]');
+  var layersEl = scene && scene.querySelector('[data-parallax-layers]');
+  if (!scene || !layersEl || typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
 
-  var track = wrapper.querySelector('#GasRegTrack');
-  var stage = wrapper.querySelector('#GasRegStage');
-  var inner = wrapper.querySelector('#GasRegInner');
-  var sections = Array.prototype.slice.call(wrapper.querySelectorAll('.scroll-section[id]'));
-  var navLinks = wrapper.querySelectorAll('.page-nav__link');
-  var hint = wrapper.querySelector('#GasRegHint');
-  if (!track || !stage || !inner || !sections.length) return;
+  var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // back → front: sky, skyline, towers, title, foreground — bigger % = moves further/faster
+  var LAYERS = [
+    { n: 1, yPercent: 55 },
+    { n: 2, yPercent: 40 },
+    { n: 3, yPercent: 28 },
+    { n: 4, yPercent: 18 },
+    { n: 5, yPercent: 8 }
+  ];
+  var strength = prefersReduced ? 0.35 : 1;
 
-  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  gsap.registerPlugin(ScrollTrigger);
 
-  // horizontal sway (in vw) per section — alternating left/right, like a zigzag path
-  var swingVw = [0, -14, 14, -14, 14, 0];
-
-  var engineOn = false;
-  var ticking = false;
-
-  function setActiveById(id){
-    navLinks.forEach(function(link){
-      link.classList.toggle('is-active', link.getAttribute('data-target') === id);
-    });
-  }
-
-  function layoutSections(){
-    sections.forEach(function(section, i){
-      var x = swingVw[i] !== undefined ? swingVw[i] : 0;
-      section.style.top = (i * 100) + 'vh';
-      section.style.left = x + 'vw';
-    });
-    track.style.height = (sections.length * 100) + 'vh';
-  }
-
-  function clearLayout(){
-    sections.forEach(function(section){
-      section.style.top = '';
-      section.style.left = '';
-    });
-    track.style.height = '';
-    inner.style.transform = '';
-  }
-
-  function render(){
-    ticking = false;
-    if (!engineOn) return;
-
-    var rect = track.getBoundingClientRect();
-    var total = track.offsetHeight - window.innerHeight;
-    var progress = total > 0 ? (-rect.top) / total : 0;
-    progress = Math.min(1, Math.max(0, progress));
-
-    var segCount = sections.length - 1;
-    var virtual = progress * segCount;
-    var idx = Math.min(segCount - 1, Math.floor(virtual));
-    var t = virtual - idx;
-
-    var xA = swingVw[idx] !== undefined ? swingVw[idx] : 0;
-    var xB = swingVw[idx + 1] !== undefined ? swingVw[idx + 1] : xA;
-    var x = xA + (xB - xA) * t;
-    var y = (idx + t) * 100;
-
-    inner.style.transform = 'translate(' + (-x) + 'vw, ' + (-y) + 'vh)';
-
-    var activeIdx = Math.round(virtual);
-    setActiveById(sections[activeIdx].id);
-  }
-
-  function requestRender(){
-    if (!ticking) {
-      ticking = true;
-      requestAnimationFrame(render);
-    }
-  }
-
-  function scrollToIndex(index){
-    index = Math.min(sections.length - 1, Math.max(0, index));
-    if (!engineOn) {
-      sections[index].scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
-      return;
-    }
-    var rect = track.getBoundingClientRect();
-    var trackTopAbs = rect.top + window.scrollY;
-    var total = track.offsetHeight - window.innerHeight;
-    var p = sections.length > 1 ? index / (sections.length - 1) : 0;
-    window.scrollTo({ top: trackTopAbs + p * total, behavior: reduced ? 'auto' : 'smooth' });
-  }
-
-  function enableEngine(){
-    if (engineOn) return;
-    engineOn = true;
-    wrapper.classList.add('is-pinned-scroll');
-    layoutSections();
-    render();
-  }
-
-  function disableEngine(){
-    if (!engineOn) return;
-    engineOn = false;
-    wrapper.classList.remove('is-pinned-scroll');
-    clearLayout();
-  }
-
-  function evaluateMode(){
-    if (window.innerWidth > 760) {
-      enableEngine();
-    } else {
-      disableEngine();
-    }
-  }
-
-  window.addEventListener('scroll', requestRender, { passive: true });
-  window.addEventListener('resize', function(){
-    evaluateMode();
-    requestRender();
+  var tl = gsap.timeline({
+    scrollTrigger: { trigger: layersEl, start: '0% 0%', end: '100% 0%', scrub: 0.3 }
   });
 
-  navLinks.forEach(function(link){
-    link.addEventListener('click', function(e){
-      var id = link.getAttribute('data-target');
-      var index = sections.findIndex(function(s){ return s.id === id; });
-      if (index > -1) {
-        e.preventDefault();
-        scrollToIndex(index);
-      }
-    });
+  LAYERS.forEach(function(layer, i){
+    tl.to(
+      layersEl.querySelectorAll('[data-parallax-layer="' + layer.n + '"]'),
+      { yPercent: layer.yPercent * strength, ease: 'none' },
+      i === 0 ? undefined : '<'
+    );
   });
-
-  if (hint) {
-    hint.addEventListener('click', function(){
-      scrollToIndex(1);
-    });
-  }
-
-  evaluateMode();
 })();
 </script>
