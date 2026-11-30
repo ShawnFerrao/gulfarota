@@ -106,21 +106,21 @@
   /* ============ SIDE NAV — tracks current section ============ */
   .gas-registration .page-nav{
     position:fixed;z-index:40;right:clamp(1rem,2.6vw,2.25rem);top:50%;transform:translateY(-50%);
-    display:flex;flex-direction:column;gap:.1rem;
+    display:flex;flex-direction:column;gap:0;
     background:rgba(0,26,63,.65);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-    border:1px solid rgba(244,246,248,.16);border-radius:100px;padding:.9rem .55rem;
+    border:1px solid rgba(244,246,248,.16);border-radius:100px;padding:.5rem .45rem;
     box-shadow:0 14px 34px -20px rgba(0,0,0,.55);
   }
   .gas-registration .page-nav__link{
-    display:flex;align-items:center;gap:.65rem;padding:.5rem .35rem;color:var(--on-ink-mist);
-    font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.68rem;letter-spacing:.07em;text-transform:uppercase;
+    display:flex;align-items:center;gap:.55rem;padding:.3rem .2rem;color:var(--on-ink-mist);
+    font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;
   }
-  .gas-registration .page-nav__dot{width:7px;height:7px;border-radius:50%;background:rgba(244,246,248,.28);flex:none;transition:background .25s var(--ease),transform .25s var(--ease);}
+  .gas-registration .page-nav__dot{width:6px;height:6px;border-radius:50%;background:rgba(244,246,248,.28);flex:none;transition:background .25s var(--ease),transform .25s var(--ease);}
   .gas-registration .page-nav__label{
     opacity:0;max-width:0;overflow:hidden;white-space:nowrap;transition:opacity .25s var(--ease),max-width .3s var(--ease);
   }
   .gas-registration .page-nav__link:hover .page-nav__label,
-  .gas-registration .page-nav__link.is-active .page-nav__label{opacity:1;max-width:13em;}
+  .gas-registration .page-nav__link.is-active .page-nav__label{opacity:1;max-width:9em;}
   .gas-registration .page-nav__link:hover,
   .gas-registration .page-nav__link.is-active{color:var(--on-ink);}
   .gas-registration .page-nav__link.is-active .page-nav__dot{background:var(--brass-soft);transform:scale(1.5);}
