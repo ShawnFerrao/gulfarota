@@ -167,14 +167,37 @@
   .gas-registration .section-head h2{font-size:var(--fs-display-2);max-width:30ch;}
   .gas-registration .section-head .kicker{margin-top:.85rem;max-width:60ch;color:var(--mist);font-size:1.02rem;}
 
-  /* ---- fee cards ---- */
-  .gas-registration .fee-card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;}
-  .gas-registration .fee-card{
-    border:1px solid var(--hairline);border-radius:12px;padding:1.3rem 1.25rem;background:rgba(244,246,248,.05);
-    display:flex;flex-direction:column;gap:.8rem;transition:transform .3s var(--ease),box-shadow .3s var(--ease),background .3s var(--ease);
+  /* ---- optional add-on banner (workshop) ---- */
+  .gas-registration .fee-addon{
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem 1.6rem;
+    border:1px dashed var(--hairline);border-radius:12px;padding:1.1rem 1.4rem;margin-bottom:1.4rem;
+    background:rgba(244,246,248,.025);transition:border-color .3s var(--ease),background .3s var(--ease);
   }
-  .gas-registration .fee-card:hover{transform:translateY(-4px);background:rgba(244,246,248,.09);box-shadow:0 14px 28px -18px rgba(0,0,0,.55);}
-  .gas-registration .fee-card h3{font-size:1.02rem;}
+  .gas-registration a.fee-addon:hover{border-color:var(--brass-dim);background:rgba(244,246,248,.05);}
+  .gas-registration .fee-addon-label{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mist);display:block;margin-bottom:.35rem;}
+  .gas-registration .fee-addon-title{font-size:1.02rem;font-weight:600;font-family:"IBM Plex Sans";}
+  .gas-registration .fee-addon-right{display:flex;align-items:center;gap:1.4rem;flex:none;}
+  .gas-registration .fee-addon-price{font-family:"IBM Plex Mono";font-size:1.15rem;font-weight:600;color:var(--brass-soft);white-space:nowrap;}
+
+  /* ---- fee cards ---- */
+  .gas-registration .fee-card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.1rem;}
+  .gas-registration .fee-card{
+    position:relative;border:1px solid var(--hairline);border-radius:12px;padding:1.4rem 1.3rem;background:rgba(244,246,248,.05);
+    display:flex;flex-direction:column;gap:.9rem;transition:transform .3s var(--ease),box-shadow .3s var(--ease),background .3s var(--ease);
+  }
+  .gas-registration a.fee-card:hover{transform:translateY(-4px);background:rgba(244,246,248,.09);box-shadow:0 14px 28px -18px rgba(0,0,0,.55);}
+  .gas-registration .fee-card h3{font-size:1.04rem;}
+  .gas-registration .fee-card.is-featured{border-color:var(--brass-dim);background:rgba(227,190,122,.06);}
+  .gas-registration .fee-card.is-featured::before{content:"";position:absolute;top:-1px;left:12px;right:12px;height:2px;background:var(--brass);border-radius:2px;}
+  .gas-registration .fee-card.is-muted{border-style:dashed;background:rgba(244,246,248,.02);}
+  .gas-registration .fee-card-kicker{
+    position:absolute;top:-.6rem;left:1.1rem;font-family:"IBM Plex Mono";font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--ink);background:var(--brass);border-radius:100px;padding:.25em .75em;
+  }
+  .gas-registration .fee-price-row{display:flex;flex-direction:column;gap:.25rem;}
+  .gas-registration .fee-price-primary{display:flex;align-items:baseline;gap:.55em;}
+  .gas-registration .fee-price-primary .amt{font-family:"IBM Plex Mono";font-size:1.5rem;font-weight:600;color:var(--brass-soft);}
+  .gas-registration .fee-price-secondary{font-family:"IBM Plex Mono";font-size:.78rem;color:var(--mist);}
   .gas-registration .fee-price{display:flex;align-items:baseline;gap:.6em;}
   .gas-registration .fee-price .usd{font-family:"IBM Plex Mono";font-size:1.4rem;font-weight:600;color:var(--brass-soft);}
   .gas-registration .fee-price .aed{font-family:"IBM Plex Mono";font-size:.8rem;color:var(--mist);}
@@ -185,7 +208,7 @@
   }
   .gas-registration .fee-card-cta svg{width:11px;height:11px;flex:none;transition:transform .25s var(--ease);}
   .gas-registration a.fee-card:hover .fee-card-cta svg{transform:translateX(3px);}
-  .gas-registration .fee-card-note{margin-top:auto;padding-top:.2rem;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mist);}
+  .gas-registration .fee-card-note{margin-top:auto;padding-top:.2rem;font-size:.82rem;color:var(--mist);}
   .gas-registration .badge-early{
     display:inline-block;margin-left:.6em;font-family:"IBM Plex Mono";font-size:.6rem;letter-spacing:.06em;
     text-transform:uppercase;color:var(--brass-soft);border:1px solid var(--brass-dim);border-radius:100px;
@@ -221,12 +244,10 @@
 
   @media (max-width:980px){
     .gas-registration .page-nav{display:none;}
-    .gas-registration .fee-card-grid{grid-template-columns:repeat(2,1fr);}
     .gas-registration .cat-grid{grid-template-columns:repeat(2,1fr);}
     .gas-registration .policy-list{grid-template-columns:1fr;}
   }
   @media (max-width:600px){
-    .gas-registration .fee-card-grid{grid-template-columns:1fr;}
     .gas-registration .cat-grid{grid-template-columns:1fr;}
   }
   @media (prefers-reduced-motion:reduce){
@@ -269,42 +290,49 @@
             <h2>Choose the category that fits you.</h2>
             <p class="kicker">Take advantage of Early Bird rates before they close. All fees cover full two-day access to the scientific programme, workshops, exhibition and poster area, including coffee breaks and refreshments.</p>
           </div>
-          <div class="fee-card-grid">
-            <a class="fee-card" href="https://ae.sajilni.com/event/page.html?id=323&amp;accessToken=2425b5ef609dc81&amp;autoBuyClick=1" target="_blank" rel="noreferrer noopener">
-              <h3>Workshop <span class="mono">— Thoracic Ultrasound &amp; Procedures, 29 Jan</span></h3>
-              <div class="fee-price"><span class="usd">AED 1,900</span></div>
-              <span class="fee-card-cta">Register<svg viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            </a>
-            <a class="fee-card" href="https://ae.sajilni.com/event/page.html?id=323&amp;accessToken=1d211b57be9b5a0&amp;autoBuyClick=1" target="_blank" rel="noreferrer noopener">
-              <h3>Physicians / Doctors<span class="badge-early">Early Bird</span></h3>
-              <div class="fee-price"><span class="usd">AED 515</span></div>
-              <span class="fee-card-cta">Register<svg viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            </a>
-            <a class="fee-card" href="https://ae.sajilni.com/event/page.html?id=323&amp;accessToken=1d211b57be9b5a0&amp;autoBuyClick=1" target="_blank" rel="noreferrer noopener">
-              <h3>Physicians / Doctors <span class="mono">(Normal Price)</span></h3>
-              <div class="fee-price"><span class="usd">AED 705</span></div>
-              <span class="fee-card-cta">Register<svg viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            </a>
-            <a class="fee-card" href="https://ae.sajilni.com/event/page.html?id=323&amp;accessToken=1b25b5efb42bbdc&amp;autoBuyClick=1" target="_blank" rel="noreferrer noopener">
-              <h3>Health Professional<span class="badge-early">Early Bird</span></h3>
-              <div class="fee-price"><span class="usd">AED 440</span></div>
-              <span class="fee-card-cta">Register<svg viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            </a>
-            <a class="fee-card" href="https://ae.sajilni.com/event/page.html?id=323&amp;accessToken=1b25b5efb42bbdc&amp;autoBuyClick=1" target="_blank" rel="noreferrer noopener">
-              <h3>Health Professional <span class="mono">(Normal)</span></h3>
-              <div class="fee-price"><span class="usd">AED 575</span></div>
-              <span class="fee-card-cta">Register<svg viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            </a>
-            <div class="fee-card">
-              <h3>Physicians <span class="mono">(Onsite)</span></h3>
-              <div class="fee-price"><span class="usd">AED 1,050</span></div>
-              <span class="fee-card-note">Payable onsite</span>
+          <a class="fee-addon" href="https://ae.sajilni.com/event/page.html?id=323&amp;accessToken=2425b5ef609dc81&amp;autoBuyClick=1" target="_blank" rel="noreferrer noopener">
+            <div>
+              <span class="fee-addon-label">Optional add-on workshop · 29 Jan</span>
+              <span class="fee-addon-title">Thoracic Ultrasound &amp; Procedures</span>
             </div>
-            <a class="fee-card" href="https://ae.sajilni.com/event/page.html?id=323&amp;accessToken=c25b5f02b67386&amp;autoBuyClick=1" target="_blank" rel="noreferrer noopener">
-              <h3>Nurses / Students / Residents <span class="mono">(Regular Fee)</span></h3>
-              <div class="fee-price"><span class="usd">AED 330</span></div>
+            <div class="fee-addon-right">
+              <span class="fee-addon-price">AED 1,900</span>
+              <span class="fee-card-cta">Register<svg viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </div>
+          </a>
+          <div class="fee-card-grid">
+            <a class="fee-card is-featured" href="https://ae.sajilni.com/event/page.html?id=323&amp;accessToken=1d211b57be9b5a0&amp;autoBuyClick=1" target="_blank" rel="noreferrer noopener">
+              <span class="fee-card-kicker">Most registrations</span>
+              <h3>Physicians / Doctors</h3>
+              <div class="fee-price-row">
+                <div class="fee-price-primary"><span class="amt">AED 515</span><span class="badge-early">Early Bird</span></div>
+                <span class="fee-price-secondary">AED 705 from 14 Dec 2026</span>
+              </div>
               <span class="fee-card-cta">Register<svg viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
             </a>
+            <a class="fee-card" href="https://ae.sajilni.com/event/page.html?id=323&amp;accessToken=1b25b5efb42bbdc&amp;autoBuyClick=1" target="_blank" rel="noreferrer noopener">
+              <h3>Health Professional</h3>
+              <div class="fee-price-row">
+                <div class="fee-price-primary"><span class="amt">AED 440</span><span class="badge-early">Early Bird</span></div>
+                <span class="fee-price-secondary">AED 575 from 14 Dec 2026</span>
+              </div>
+              <span class="fee-card-cta">Register<svg viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </a>
+            <a class="fee-card" href="https://ae.sajilni.com/event/page.html?id=323&amp;accessToken=c25b5f02b67386&amp;autoBuyClick=1" target="_blank" rel="noreferrer noopener">
+              <h3>Nurses / Students / Residents</h3>
+              <div class="fee-price-row">
+                <div class="fee-price-primary"><span class="amt">AED 330</span></div>
+                <span class="fee-price-secondary">Regular fee</span>
+              </div>
+              <span class="fee-card-cta">Register<svg viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </a>
+            <div class="fee-card is-muted">
+              <h3>Physicians <span class="mono">(Onsite)</span></h3>
+              <div class="fee-price-row">
+                <div class="fee-price-primary"><span class="amt">AED 1,050</span></div>
+              </div>
+              <span class="fee-card-note">Payable onsite — not available online</span>
+            </div>
           </div>
           <p class="fee-note">Rates shown are in UAE Dirhams (AED) and exclude 5% VAT. Early Bird pricing runs 23 Nov – 13 Dec 2026. Registration fee is waived for invited speakers.</p>
         </div>
