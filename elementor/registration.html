@@ -91,48 +91,32 @@
   }
   .gas-registration .section > .wrap{position:relative;z-index:1;}
 
-  /* ============ PARALLAX SCENE — decorative, Emirates Towers at dusk ============
-     Same technique/engine as the ARC home-page intro (GSAP + ScrollTrigger,
-     layers scrubbed at different yPercent speeds as the scene scrolls past),
-     reimplemented here in plain JS/SVG (no React/build step) to match this
-     site's self-contained single-file widget pattern. Purely decorative and
-     aria-hidden — the real, accessible heading/copy/CTAs live in the
-     .hero-content section right after it, exactly like ARC's structure. */
-  .gas-registration .parallax-scene{
-    position:relative;overflow:hidden;min-height:100vh;min-height:100svh;background:var(--ink);
+  /* ---- hero / page header (real Dubai skyline photo, with a simple
+     dependency-free scroll parallax — no external script/CDN involved,
+     so it can't silently fail to load on the live site) ---- */
+  .gas-registration .page-header{
+    position:relative;overflow:hidden;display:flex;align-items:center;
+    min-height:92vh;min-height:92svh;padding-block:clamp(4rem,9vw,6.5rem);
   }
-  .gas-registration .parallax-visuals{position:absolute;inset:0;height:120%;}
-  .gas-registration .parallax-layers{position:absolute;inset:0;overflow:hidden;}
-  .gas-registration .parallax-layer{position:absolute;inset:0;will-change:transform;pointer-events:none;}
-  .gas-registration .parallax-layer svg{position:absolute;inset:0;width:100%;height:100%;display:block;}
-  .gas-registration .parallax-title{
-    position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
-    text-align:center;padding:0 1.5rem;
+  .gas-registration .page-header-media{position:absolute;inset:0;z-index:0;}
+  .gas-registration .page-header-media img{
+    position:absolute;top:-12%;left:0;width:100%;height:124%;object-fit:cover;object-position:center 60%;
+    will-change:transform;
   }
-  .gas-registration .parallax-title .eyebrow{margin-bottom:clamp(.6rem,1.6vw,1rem);}
-  .gas-registration .parallax-title .word{
-    font-family:"Newsreader",Georgia,serif;font-weight:600;color:var(--brass-soft);
-    font-size:clamp(2.6rem,9vw,7rem);line-height:1;letter-spacing:-.01em;
-    text-shadow:0 10px 40px rgba(0,0,0,.4);
+  .gas-registration .page-header-media .scrim{
+    position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(0,26,63,.82) 0%,rgba(0,26,63,.72) 45%,rgba(0,26,63,.88) 78%,rgba(0,26,63,.97) 100%);
   }
-  .gas-registration .parallax-fade{
-    position:absolute;bottom:0;left:0;z-index:5;width:100%;height:22%;
-    background-image:linear-gradient(transparent,var(--ink));
-  }
-  @media (prefers-reduced-motion:reduce){
-    .gas-registration .parallax-layer{will-change:auto;}
-  }
-  @media (max-height:640px){
-    .gas-registration .parallax-scene{min-height:72vh;min-height:72svh;}
-  }
-  @media (max-width:600px){
-    .gas-registration .parallax-title .word{font-size:clamp(2rem,11vw,3.2rem);}
-  }
-
-  /* ---- hero content (real, accessible heading/copy/CTAs) ---- */
+  .gas-registration .page-header > .wrap{position:relative;z-index:1;will-change:transform,opacity;}
   .gas-registration .page-header h1{font-size:var(--fs-display-1);max-width:20ch;}
   .gas-registration .page-header .intro{margin-top:1.5rem;max-width:62ch;color:var(--on-ink-mist);font-size:1.05rem;}
   .gas-registration .page-header .btn-row{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2rem;}
+  @media (prefers-reduced-motion:reduce){
+    .gas-registration .page-header-media img,.gas-registration .page-header > .wrap{transform:none !important;}
+  }
+  @media (max-height:640px){
+    .gas-registration .page-header{min-height:auto;}
+  }
   .gas-registration .hero-tagline{
     margin-top:1.4rem;font-family:"Newsreader",Georgia,serif;font-style:italic;font-weight:500;
     color:var(--brass-soft);font-size:1.05rem;
@@ -243,102 +227,12 @@
   }
 </style>
 
-<!-- ============ PARALLAX SCENE (decorative) ============ -->
-<section class="parallax-scene" data-parallax-scene aria-hidden="true">
-  <div class="parallax-visuals">
-    <div class="parallax-layers" data-parallax-layers>
-
-      <!-- Layer 1 — dusk sky + stars (slowest) -->
-      <div class="parallax-layer" data-parallax-layer="1">
-        <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice">
-          <defs>
-            <linearGradient id="regSky" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#00102A"/>
-              <stop offset=".45" stop-color="#001A3F"/>
-              <stop offset=".72" stop-color="#4A3B20"/>
-              <stop offset=".86" stop-color="#8A6A30"/>
-              <stop offset="1" stop-color="#E3BE7A"/>
-            </linearGradient>
-            <radialGradient id="regGlow" cx=".5" cy=".5" r=".5">
-              <stop offset="0" stop-color="#F2DBA8" stop-opacity=".85"/>
-              <stop offset=".4" stop-color="#E3BE7A" stop-opacity=".35"/>
-              <stop offset="1" stop-color="#E3BE7A" stop-opacity="0"/>
-            </radialGradient>
-          </defs>
-          <rect x="0" y="-200" width="1600" height="1200" fill="url(#regSky)"/>
-          <circle cx="840" cy="760" r="360" fill="url(#regGlow)"/>
-          <circle cx="840" cy="760" r="96" fill="#F6EFD8" opacity=".9"/>
-          <circle cx="34.6" cy="64.8" r="1.86" fill="#F4F6F8" opacity="0.64"/><circle cx="497.9" cy="111.2" r="0.79" fill="#F4F6F8" opacity="0.63"/><circle cx="1077.4" cy="14.3" r="1.5" fill="#F4F6F8" opacity="0.72"/><circle cx="1138.5" cy="105.3" r="2.02" fill="#F4F6F8" opacity="0.41"/><circle cx="242.1" cy="58.9" r="1.68" fill="#F4F6F8" opacity="0.33"/><circle cx="573.1" cy="190.0" r="2.24" fill="#F4F6F8" opacity="0.58"/><circle cx="1564.2" cy="391.9" r="2.01" fill="#F4F6F8" opacity="0.51"/><circle cx="40.3" cy="204.2" r="1.37" fill="#F4F6F8" opacity="0.5"/><circle cx="8.2" cy="256.5" r="1.45" fill="#F4F6F8" opacity="0.27"/><circle cx="1416.0" cy="177.2" r="0.91" fill="#F4F6F8" opacity="0.56"/><circle cx="8.9" cy="173.7" r="2.1" fill="#F4F6F8" opacity="0.79"/><circle cx="404.0" cy="171.7" r="1.97" fill="#F4F6F8" opacity="0.45"/><circle cx="111.7" cy="121.3" r="2.25" fill="#F4F6F8" opacity="0.26"/><circle cx="226.3" cy="397.4" r="2.18" fill="#F4F6F8" opacity="0.25"/><circle cx="1313.1" cy="381.8" r="1.18" fill="#F4F6F8" opacity="0.36"/><circle cx="1014.3" cy="154.4" r="1.12" fill="#F4F6F8" opacity="0.43"/><circle cx="701.7" cy="261.3" r="1.18" fill="#F4F6F8" opacity="0.6"/><circle cx="98.8" cy="406.8" r="1.38" fill="#F4F6F8" opacity="0.76"/><circle cx="1.2" cy="385.6" r="2.26" fill="#F4F6F8" opacity="0.38"/><circle cx="997.7" cy="298.6" r="1.39" fill="#F4F6F8" opacity="0.43"/><circle cx="123.6" cy="223.1" r="1.81" fill="#F4F6F8" opacity="0.71"/><circle cx="1507.3" cy="351.2" r="2.13" fill="#F4F6F8" opacity="0.35"/><circle cx="939.9" cy="15.3" r="1.09" fill="#F4F6F8" opacity="0.55"/><circle cx="589.6" cy="99.5" r="1.42" fill="#F4F6F8" opacity="0.52"/><circle cx="1486.2" cy="116.0" r="0.88" fill="#F4F6F8" opacity="0.74"/><circle cx="1101.9" cy="32.8" r="1.2" fill="#F4F6F8" opacity="0.68"/><circle cx="1351.2" cy="260.1" r="2.08" fill="#F4F6F8" opacity="0.45"/><circle cx="737.2" cy="44.6" r="2.12" fill="#F4F6F8" opacity="0.61"/><circle cx="1165.0" cy="41.0" r="1.11" fill="#F4F6F8" opacity="0.25"/>
-        </svg>
-      </div>
-
-      <!-- Layer 2 — distant Dubai skyline silhouette -->
-      <div class="parallax-layer" data-parallax-layer="2">
-        <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice">
-          <g fill="#071428">
-            <rect x="0" y="770" width="60" height="230"/>
-            <rect x="80" y="820" width="46" height="180"/>
-            <rect x="150" y="760" width="54" height="240"/>
-            <rect x="230" y="840" width="40" height="160"/>
-            <rect x="300" y="790" width="58" height="210"/>
-            <rect x="1060" y="800" width="50" height="200"/>
-            <rect x="1130" y="850" width="42" height="150"/>
-            <rect x="1190" y="770" width="60" height="230"/>
-            <rect x="1270" y="830" width="44" height="170"/>
-            <rect x="1340" y="790" width="56" height="210"/>
-            <rect x="1420" y="840" width="48" height="160"/>
-            <rect x="1500" y="800" width="60" height="200"/>
-          </g>
-        </svg>
-      </div>
-
-      <!-- Layer 3 — Emirates Towers -->
-      <div class="parallax-layer" data-parallax-layer="3">
-        <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice">
-          <defs>
-            <linearGradient id="regTowerA" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0" stop-color="#F2DBA8"/>
-              <stop offset=".35" stop-color="#8A6A30"/>
-              <stop offset="1" stop-color="#050C1C"/>
-            </linearGradient>
-            <linearGradient id="regTowerB" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0" stop-color="#E3BE7A"/>
-              <stop offset=".4" stop-color="#5A4A24"/>
-              <stop offset="1" stop-color="#050C1C"/>
-            </linearGradient>
-          </defs>
-          <!-- Office Tower (taller) -->
-          <polygon points="712,950 808,950 788,168 766,118 732,168" fill="url(#regTowerA)"/>
-          <!-- Hotel Tower (shorter, wider) -->
-          <polygon points="836,950 962,950 934,318 910,276 864,318" fill="url(#regTowerB)"/>
-          <line x1="734" y1="170" x2="718" y2="948" stroke="#F2DBA8" stroke-width="2" opacity=".55"/>
-          <line x1="868" y1="320" x2="844" y2="948" stroke="#F2DBA8" stroke-width="2" opacity=".45"/>
-        </svg>
-      </div>
-
-      <!-- Layer 4 — decorative title wordmark -->
-      <div class="parallax-layer" data-parallax-layer="4">
-        <div class="parallax-title">
-          <p class="eyebrow">GAS 2027 | Official registration</p>
-          <span class="word">Gulf Aorta Summit</span>
-        </div>
-      </div>
-
-      <!-- Layer 5 — foreground ground (fastest) -->
-      <div class="parallax-layer" data-parallax-layer="5">
-        <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice">
-          <path d="M0 940C260 918 480 934 760 924C1020 912 1260 932 1600 918V1000H0Z" fill="#001A3F"/>
-        </svg>
-      </div>
-
-    </div>
-    <div class="parallax-fade" aria-hidden="true"></div>
-  </div>
-</section>
-<noscript><style>.gas-registration .parallax-scene{display:none;}</style></noscript>
-
-<!-- ============ HERO CONTENT (real, accessible) ============ -->
+<!-- ============ HERO / PAGE HEADER (parallax photo) ============ -->
 <section class="section page-header" id="RegHero">
+  <div class="page-header-media" aria-hidden="true">
+    <img src="https://gulfaortasummit.com/wp-content/uploads/2026/11/Dubai-Sillu.jpg" alt="" loading="eager" data-fallback="hero">
+    <div class="scrim"></div>
+  </div>
   <div class="wrap">
     <p class="eyebrow">GAS 2027 | Official registration</p>
     <h1>Join the Global Aortic &amp; Cardiovascular Community.</h1>
@@ -500,40 +394,36 @@
 </section>
 </div>
 
-<!-- Parallax scene engine — GSAP + ScrollTrigger (same libraries/technique as the ARC
-     home-page intro: layers scrubbed at different yPercent speeds as the scene scrolls
-     past). Loaded only for this widget; doesn't affect the rest of the page's scrolling. -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<!-- Hero parallax — plain vanilla JS, no external library/CDN (so it can never
+     silently fail to load on the live site). While the hero is on screen, the
+     background photo and the text content each translate at their own fraction
+     of scroll speed, with the text also fading slightly as it scrolls past. -->
 <script>
 (function(){
-  var scene = document.querySelector('.gas-registration [data-parallax-scene]');
-  var layersEl = scene && scene.querySelector('[data-parallax-layers]');
-  if (!scene || !layersEl || typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
+  var hero = document.querySelector('.gas-registration .page-header');
+  var img = hero && hero.querySelector('.page-header-media img');
+  var content = hero && hero.querySelector('.wrap');
+  if (!hero || !img || !content) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // back → front: sky, skyline, towers, title, foreground — bigger % = moves further/faster
-  var LAYERS = [
-    { n: 1, yPercent: 55 },
-    { n: 2, yPercent: 40 },
-    { n: 3, yPercent: 28 },
-    { n: 4, yPercent: 18 },
-    { n: 5, yPercent: 8 }
-  ];
-  var strength = prefersReduced ? 0.35 : 1;
+  var ticking = false;
 
-  gsap.registerPlugin(ScrollTrigger);
+  function update(){
+    ticking = false;
+    var rect = hero.getBoundingClientRect();
+    if (rect.bottom <= 0 || rect.top >= window.innerHeight) return;
+    var progress = Math.max(0, -rect.top);
+    img.style.transform = 'translateY(' + (progress * 0.28) + 'px)';
+    content.style.transform = 'translateY(' + (progress * 0.14) + 'px)';
+    content.style.opacity = String(Math.max(0, 1 - progress / (rect.height * 0.75)));
+  }
 
-  var tl = gsap.timeline({
-    scrollTrigger: { trigger: layersEl, start: '0% 0%', end: '100% 0%', scrub: 0.3 }
-  });
+  function requestTick(){
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }
 
-  LAYERS.forEach(function(layer, i){
-    tl.to(
-      layersEl.querySelectorAll('[data-parallax-layer="' + layer.n + '"]'),
-      { yPercent: layer.yPercent * strength, ease: 'none' },
-      i === 0 ? undefined : '<'
-    );
-  });
+  window.addEventListener('scroll', requestTick, { passive: true });
+  window.addEventListener('resize', requestTick);
+  requestTick();
 })();
 </script>
