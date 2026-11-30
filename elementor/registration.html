@@ -397,36 +397,55 @@
 </section>
 </div>
 
-<!-- Hero parallax — plain vanilla JS, no external library/CDN (so it can never
-     silently fail to load on the live site). While the hero is on screen, the
-     background photo and the text content each translate at their own fraction
-     of scroll speed, with the text also fading slightly as it scrolls past. -->
+<!-- Hero parallax — plain vanilla JS, no external library/CDN. Runs as a
+     self-sustaining requestAnimationFrame loop (via IntersectionObserver to
+     start/stop it) rather than only reacting to 'scroll' events, so it isn't
+     affected by "delay JS until first interaction" caching/perf plugins
+     (WP Rocket, LiteSpeed, Perfmatters, FlyingPress, etc.) that can attach
+     listeners late and miss the very first scroll gesture that would have
+     triggered them. Re-queries the image/content elements each frame instead
+     of caching a single reference, so a lazy-load library swapping the <img>
+     node can't leave the loop pointing at a stale element. -->
 <script>
 (function(){
-  var hero = document.querySelector('.gas-registration .page-header');
-  var img = hero && hero.querySelector('.page-header-media img');
-  var content = hero && hero.querySelector('.wrap');
-  if (!hero || !img || !content) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  var ticking = false;
+  function getHero(){ return document.querySelector('.gas-registration .page-header'); }
 
-  function update(){
-    ticking = false;
+  var running = false;
+
+  function frame(){
+    var hero = getHero();
+    var img = hero && hero.querySelector('.page-header-media img');
+    var content = hero && hero.querySelector('.wrap');
+    if (!hero || !img || !content) { running = false; return; }
+
     var rect = hero.getBoundingClientRect();
-    if (rect.bottom <= 0 || rect.top >= window.innerHeight) return;
-    var progress = Math.max(0, -rect.top);
-    img.style.transform = 'translate3d(0,' + (progress * 0.35) + 'px,0)';
-    content.style.transform = 'translate3d(0,' + (progress * 0.16) + 'px,0)';
-    content.style.opacity = String(Math.max(0, 1 - progress / (rect.height * 0.75)));
+    var inView = rect.bottom > 0 && rect.top < window.innerHeight;
+    if (inView) {
+      var progress = Math.max(0, -rect.top);
+      img.style.transform = 'translate3d(0,' + (progress * 0.35) + 'px,0)';
+      content.style.transform = 'translate3d(0,' + (progress * 0.16) + 'px,0)';
+      content.style.opacity = String(Math.max(0, 1 - progress / (rect.height * 0.75)));
+    }
+    requestAnimationFrame(frame);
   }
 
-  function requestTick(){
-    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  function start(){
+    if (running) return;
+    running = true;
+    requestAnimationFrame(frame);
   }
 
-  window.addEventListener('scroll', requestTick, { passive: true });
-  window.addEventListener('resize', requestTick);
-  requestTick();
+  var hero = getHero();
+  if (!hero) return;
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function(entries){
+      if (entries[0].isIntersecting) start();
+    }, { rootMargin: '200px 0px' }).observe(hero);
+  } else {
+    start();
+  }
 })();
 </script>
