@@ -128,9 +128,6 @@
   }
   .gas-registration .page-header .intro{margin-top:1.5rem;max-width:62ch;color:var(--on-ink-mist);font-size:1.05rem;}
   .gas-registration .page-header .btn-row{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2rem;}
-  @media (prefers-reduced-motion:reduce){
-    .gas-registration .page-header-media img,.gas-registration .page-header > .wrap{translate:none !important;}
-  }
   @media (max-height:640px){
     .gas-registration .page-header{min-height:auto;}
   }
@@ -299,12 +296,6 @@
     transition:opacity .8s var(--ease),translate .8s var(--ease);transition-delay:var(--d,0s);
   }
   .gas-registration .reveal.is-in{opacity:1;translate:0 0;}
-
-  @media (prefers-reduced-motion:reduce){
-    .gas-registration .page-header .wrap > *{animation:none;}
-    .gas-registration .reveal{opacity:1;translate:none;}
-    .gas-registration *{transition-duration:.001ms !important;}
-  }
 </style>
 
 <canvas class="gas-particles" aria-hidden="true"></canvas>
@@ -476,8 +467,6 @@
      node can't leave the loop pointing at a stale element. -->
 <script>
 (function(){
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
   function getHero(){ return document.querySelector('.gas-registration .page-header'); }
 
   var running = false;
@@ -527,8 +516,6 @@
 (function(){
   var root = document.querySelector('.gas-registration');
   if (!root) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
   var GROUPS = [
     ['.section-head, .benefits-intro, .fee-note, .policy-foot, .cta-panel', 0],
     ['.benefit-row', 0.12],
@@ -581,7 +568,6 @@
   var root = document.querySelector('.gas-registration');
   var canvas = root && root.querySelector('.gas-particles');
   if (!canvas || !canvas.getContext) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { canvas.style.display = 'none'; return; }
   var ctx = canvas.getContext('2d');
   var dpr = Math.min(window.devicePixelRatio || 1, 2);
   var W = 0, H = 0, parts = [], lastScroll = window.scrollY;
