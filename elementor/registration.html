@@ -62,7 +62,7 @@
   .gas-registration,.gas-registration *,.gas-registration *::before,.gas-registration *::after{box-sizing:border-box;}
   .gas-registration p{margin:0;}
   .gas-registration a{color:inherit;text-decoration:none;}
-  .gas-registration h1,.gas-registration h2,.gas-registration h3{margin:0;font-family:"Newsreader",Georgia,serif;font-weight:500;color:var(--on-ink);}
+  .gas-registration h1,.gas-registration h2,.gas-registration h3{margin:0;font-family:"Newsreader",Georgia,serif;font-weight:500;line-height:1.15;color:var(--on-ink);}
   .gas-registration .mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums;}
 
   .gas-registration .wrap{max-width:var(--maxw);margin-inline:auto;padding-inline:var(--pad);width:100%;}
@@ -187,8 +187,36 @@
   .gas-registration .fee-note{margin-top:1.4rem;color:var(--mist);font-size:1rem;}
 
   /* ---- registration category cards ---- */
+  /* ---- benefits: asymmetric editorial list (not a card grid) ---- */
+  .gas-registration .benefits-layout{
+    display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.35fr);gap:clamp(2rem,5vw,5rem);align-items:start;
+  }
+  .gas-registration .benefits-intro{border-top:1px solid var(--hairline);padding-top:1.1rem;}
+  .gas-registration .benefits-intro h2{font-size:var(--fs-display-2);max-width:14ch;}
+  .gas-registration .benefits-lede{
+    margin-top:1.4rem;max-width:34ch;font-family:"Newsreader",Georgia,serif;font-style:italic;
+    font-size:1.2rem;line-height:1.5;color:var(--brass-soft);
+  }
+  .gas-registration .benefits-list{display:flex;flex-direction:column;}
+  .gas-registration .benefit-row{
+    display:grid;grid-template-columns:auto 1fr;gap:clamp(1.2rem,3vw,2.2rem);align-items:start;
+    padding-block:clamp(1.6rem,3vw,2.2rem);border-top:1px solid var(--hairline);
+  }
+  .gas-registration .benefit-row:last-child{border-bottom:1px solid var(--hairline);}
+  .gas-registration .benefit-index{
+    font-family:"Newsreader",Georgia,serif;font-style:italic;font-weight:400;line-height:.85;
+    font-size:clamp(2.6rem,5vw,3.8rem);color:var(--brass-dim);min-width:2ch;
+  }
+  .gas-registration .benefit-body h3{font-size:clamp(1.25rem,1.8vw,1.5rem);margin-bottom:.6rem;}
+  .gas-registration .benefit-body p{color:var(--mist);font-size:1rem;max-width:52ch;}
+  .gas-registration .benefit-row--featured{
+    background:rgba(227,190,122,.06);border-top-color:var(--brass-dim);
+    margin-inline:calc(clamp(1rem,2.5vw,1.6rem) * -1);padding-inline:clamp(1rem,2.5vw,1.6rem);border-radius:12px;
+  }
+  .gas-registration .benefit-row--featured .benefit-index{color:var(--brass);}
+  .gas-registration .benefit-tag{margin-left:0;margin-bottom:.7rem;}
+
   .gas-registration .cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem;}
-  .gas-registration .cat-grid--benefits{grid-template-columns:repeat(3,1fr);}
   .gas-registration .cat-card{
     border:1px solid var(--hairline);border-radius:12px;padding:1.5rem 1.3rem;background:rgba(244,246,248,.05);
     display:flex;flex-direction:column;gap:.7rem;transition:transform .3s var(--ease),box-shadow .3s var(--ease),background .3s var(--ease);
@@ -216,6 +244,8 @@
   .gas-registration .btn-row{display:flex;flex-wrap:wrap;gap:1rem;}
 
   @media (max-width:980px){
+    .gas-registration .benefits-layout{grid-template-columns:1fr;}
+    .gas-registration .benefits-intro h2,.gas-registration .benefits-lede{max-width:none;}
     .gas-registration .cat-grid{grid-template-columns:repeat(2,1fr);}
     .gas-registration .policy-list{grid-template-columns:1fr;}
   }
@@ -248,23 +278,34 @@
 
 <!-- ============ BENEFITS ============ -->
 <section class="section" id="RegBenefits">
-  <div class="wrap">
-    <div class="section-head">
+  <div class="wrap benefits-layout">
+    <div class="benefits-intro">
       <p class="eyebrow">Benefits &amp; opportunities</p>
       <h2>What your registration unlocks.</h2>
+      <p class="benefits-lede">Registering isn't just a ticket — it's standing in Dubai as part of the community shaping where aortic and cardiovascular care goes next.</p>
     </div>
-    <div class="cat-grid cat-grid--benefits">
-      <div class="cat-card">
-        <h3>Global Networking &amp; Scientific Presence</h3>
-        <p>Connect with internationally renowned experts, exchange clinical expertise, and gain opportunities to present your scientific work on a global platform.</p>
+    <div class="benefits-list">
+      <div class="benefit-row">
+        <span class="benefit-index">01</span>
+        <div class="benefit-body">
+          <h3>Global Networking &amp; Scientific Presence</h3>
+          <p>Connect with internationally renowned experts, exchange clinical expertise, and gain opportunities to present your scientific work on a global platform.</p>
+        </div>
       </div>
-      <div class="cat-card">
-        <h3>International CME Accreditation</h3>
-        <p>Earn accredited Continuing Medical Education (CME) credits and advance your professional development.</p>
+      <div class="benefit-row">
+        <span class="benefit-index">02</span>
+        <div class="benefit-body">
+          <h3>International CME Accreditation</h3>
+          <p>Earn accredited Continuing Medical Education (CME) credits and advance your professional development.</p>
+        </div>
       </div>
-      <div class="cat-card">
-        <h3>International Fellowship Opportunities</h3>
-        <p>Selected abstract presenters may qualify for exclusive international aortic fellowship opportunities at leading vascular centres in Germany and Egypt, offering valuable clinical exposure and professional advancement.</p>
+      <div class="benefit-row benefit-row--featured">
+        <span class="benefit-index">03</span>
+        <div class="benefit-body">
+          <span class="badge-early benefit-tag">Most sought after</span>
+          <h3>International Fellowship Opportunities</h3>
+          <p>Selected abstract presenters may qualify for exclusive international aortic fellowship opportunities at leading vascular centres in Germany and Egypt, offering valuable clinical exposure and professional advancement.</p>
+        </div>
       </div>
     </div>
   </div>
