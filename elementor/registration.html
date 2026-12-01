@@ -76,9 +76,9 @@
   .gas-registration .btn{
     display:inline-flex;align-items:center;gap:.55em;font-weight:600;font-size:.86rem;letter-spacing:.02em;
     padding:.9em 1.45em;border-radius:var(--radius);border:1px solid transparent;
-    transition:transform .35s var(--ease),background .25s,border-color .25s;white-space:nowrap;
+    transition:translate .35s var(--ease),background .25s,border-color .25s;white-space:nowrap;
   }
-  .gas-registration .btn:hover{transform:translateY(-2px);}
+  .gas-registration .btn:hover{translate:0 -2px;}
   .gas-registration .btn-gold{background:var(--brass) !important;color:var(--ink) !important;}
   .gas-registration .btn-gold:hover{background:var(--brass-soft) !important;}
   .gas-registration .btn-line{border-color:rgba(244,246,248,.3) !important;color:var(--on-ink) !important;}
@@ -138,10 +138,10 @@
   }
   .gas-registration .scroll-hint__notch{
     width:28px;height:28px;border-radius:50%;border:1px solid rgba(227,190,122,.5);
-    display:flex;align-items:center;justify-content:center;transition:transform .3s var(--ease),border-color .3s;
+    display:flex;align-items:center;justify-content:center;transition:translate .3s var(--ease),border-color .3s;
   }
-  .gas-registration .scroll-hint__notch::before{content:"";width:6px;height:6px;border-right:1.4px solid currentColor;border-bottom:1.4px solid currentColor;transform:rotate(45deg) translateY(-1px);}
-  .gas-registration .scroll-hint:hover .scroll-hint__notch{transform:translateY(3px);border-color:var(--brass);}
+  .gas-registration .scroll-hint__notch::before{content:"";width:6px;height:6px;border-right:1.4px solid currentColor;border-bottom:1.4px solid currentColor;rotate:45deg;translate:0 -1px;}
+  .gas-registration .scroll-hint:hover .scroll-hint__notch{translate:0 3px;border-color:var(--brass);}
 
   .gas-registration .section-head{border-top:1px solid var(--hairline);padding-top:1.1rem;margin-bottom:clamp(2rem,4vw,3rem);}
   .gas-registration .section-head h2{font-size:var(--fs-display-2);max-width:30ch;}
@@ -163,9 +163,9 @@
   .gas-registration .fee-card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.1rem;}
   .gas-registration .fee-card{
     position:relative;border:1px solid var(--hairline);border-radius:12px;padding:1.4rem 1.3rem;background:rgba(244,246,248,.05);
-    display:flex;flex-direction:column;gap:.9rem;transition:transform .3s var(--ease),box-shadow .3s var(--ease),background .3s var(--ease);
+    display:flex;flex-direction:column;gap:.9rem;transition:translate .3s var(--ease),box-shadow .3s var(--ease),background .3s var(--ease);
   }
-  .gas-registration a.fee-card:hover{transform:translateY(-4px);background:rgba(244,246,248,.09);box-shadow:0 14px 28px -18px rgba(0,0,0,.55);}
+  .gas-registration a.fee-card:hover{translate:0 -4px;background:rgba(244,246,248,.09);box-shadow:0 14px 28px -18px rgba(0,0,0,.55);}
   .gas-registration .fee-card h3{font-size:1.04rem;}
   .gas-registration .fee-card.is-featured{border-color:var(--brass-dim);background:rgba(227,190,122,.06);}
   .gas-registration .fee-card.is-featured::before{content:"";position:absolute;top:-1px;left:12px;right:12px;height:2px;background:var(--brass);border-radius:2px;}
@@ -175,16 +175,17 @@
     color:var(--ink);background:var(--brass);border-radius:100px;padding:.25em .75em;
   }
   .gas-registration .fee-price-row{display:flex;flex-direction:column;gap:.25rem;}
-  .gas-registration .fee-price-primary{display:flex;align-items:baseline;gap:.55em;}
-  .gas-registration .fee-price-primary .amt{font-family:"Newsreader";font-style:italic;font-weight:500;font-size:1.7rem;color:var(--brass-soft);}
+  .gas-registration .fee-price-primary{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .65rem;}
+  .gas-registration .fee-price-primary .amt{font-family:"Newsreader";font-style:italic;font-weight:500;font-size:1.7rem;line-height:1.2;color:var(--brass-soft);white-space:nowrap;}
+  .gas-registration .fee-price-primary .badge-early{margin-left:0;white-space:nowrap;}
   .gas-registration .fee-price-secondary{font-family:"Newsreader";font-style:italic;font-size:.92rem;color:var(--mist);}
   .gas-registration a.fee-card{cursor:pointer;}
   .gas-registration .fee-card-cta{
     margin-top:auto;padding-top:.2rem;display:inline-flex;align-items:center;gap:.45em;
     font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--brass-soft);
   }
-  .gas-registration .fee-card-cta svg{width:11px;height:11px;flex:none;transition:transform .25s var(--ease);}
-  .gas-registration a.fee-card:hover .fee-card-cta svg{transform:translateX(3px);}
+  .gas-registration .fee-card-cta svg{width:11px;height:11px;flex:none;transition:translate .25s var(--ease);}
+  .gas-registration a.fee-card:hover .fee-card-cta svg,.gas-registration a.fee-addon:hover .fee-card-cta svg{translate:3px 0;}
   .gas-registration .fee-card-note{margin-top:auto;padding-top:.2rem;font-size:.82rem;color:var(--mist);}
   .gas-registration .badge-early{
     display:inline-block;margin-left:.6em;font-family:"IBM Plex Mono";font-size:.75rem;letter-spacing:.04em;
@@ -272,7 +273,29 @@
     .gas-registration .policy-step{padding-top:0;padding-left:2.3rem;}
     .gas-registration .policy-what{max-width:none;}
   }
+  /* ---- entrance animations ----
+     Uses opacity + the standalone `translate` property (not `transform`,
+     which the live site overrides). Hero items animate on load with CSS
+     alone; if animations are disabled, they simply show in place. Elements
+     further down get .reveal from the script at the bottom, which only
+     hides things that start off-screen, so nothing visible ever blinks. */
+  @keyframes gasRise{from{opacity:0;translate:0 22px;}to{opacity:1;translate:0 0;}}
+  .gas-registration .page-header .wrap > *{animation:gasRise .9s var(--ease) both;}
+  .gas-registration .page-header .wrap > :nth-child(2){animation-delay:.1s;}
+  .gas-registration .page-header .wrap > :nth-child(3){animation-delay:.2s;}
+  .gas-registration .page-header .wrap > :nth-child(4){animation-delay:.3s;}
+  .gas-registration .page-header .wrap > :nth-child(5){animation-delay:.4s;}
+  .gas-registration .page-header .wrap > :nth-child(6){animation-delay:.5s;}
+  .gas-registration .page-header .wrap > :nth-child(7){animation-delay:.6s;}
+  .gas-registration .reveal{
+    opacity:0;translate:0 28px;
+    transition:opacity .8s var(--ease),translate .8s var(--ease);transition-delay:var(--d,0s);
+  }
+  .gas-registration .reveal.is-in{opacity:1;translate:0 0;}
+
   @media (prefers-reduced-motion:reduce){
+    .gas-registration .page-header .wrap > *{animation:none;}
+    .gas-registration .reveal{opacity:1;translate:none;}
     .gas-registration *{transition-duration:.001ms !important;}
   }
 </style>
@@ -377,7 +400,7 @@
         <span class="fee-card-cta">Register<svg viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       </a>
       <div class="fee-card is-muted">
-        <h3>Physicians <span class="mono">(Onsite)</span></h3>
+        <h3>Physicians (Onsite)</h3>
         <div class="fee-price-row">
           <div class="fee-price-primary"><span class="amt">AED 1,050</span></div>
         </div>
@@ -484,5 +507,60 @@
   } else {
     start();
   }
+})();
+
+// Scroll-in reveals. Each group's items are staggered by its delay step.
+// Only items below the fold are hidden, so a late-running script can't make
+// visible content blink. Each scroll, any hidden item whose top has come
+// above 92% of the viewport is revealed — including items you jumped past
+// (e.g. via an anchor link), so nothing is ever left invisible. Once an item
+// has animated in, the classes are removed so its own hover styles apply.
+(function(){
+  var root = document.querySelector('.gas-registration');
+  if (!root) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  var GROUPS = [
+    ['.section-head, .benefits-intro, .fee-note, .policy-foot, .cta-panel', 0],
+    ['.benefit-row', 0.12],
+    ['.fee-addon, .fee-card', 0.08],
+    ['.policy-step', 0.14]
+  ];
+
+  var pending = [];
+  GROUPS.forEach(function(group){
+    root.querySelectorAll(group[0]).forEach(function(el, i){
+      if (el.getBoundingClientRect().top < window.innerHeight) return;
+      el.style.setProperty('--d', (i * group[1]) + 's');
+      el.classList.add('reveal');
+      pending.push(el);
+    });
+  });
+  if (!pending.length) return;
+
+  var ticking = false;
+  function sweep(){
+    ticking = false;
+    var line = window.innerHeight * 0.92;
+    pending = pending.filter(function(el){
+      if (el.getBoundingClientRect().top > line) return true;
+      el.classList.add('is-in');
+      setTimeout(function(){
+        el.classList.remove('reveal', 'is-in');
+        el.style.removeProperty('--d');
+      }, 1500);
+      return false;
+    });
+    if (!pending.length) {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    }
+  }
+  function onScroll(){
+    if (!ticking) { ticking = true; requestAnimationFrame(sweep); }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  requestAnimationFrame(sweep);
 })();
 </script>
