@@ -102,7 +102,7 @@
   .gas-registration .page-header-media img{
     position:absolute !important;top:-14% !important;left:0 !important;right:auto !important;bottom:auto !important;
     width:100% !important;max-width:none !important;height:128% !important;object-fit:cover !important;object-position:center 55%;
-    transform:scaleX(-1);will-change:transform;
+    transform:scaleX(-1) !important;will-change:transform;
   }
   .gas-registration .page-header-media .scrim{
     position:absolute;inset:0;
@@ -421,7 +421,7 @@
     var inView = rect.bottom > 0 && rect.top < window.innerHeight;
     if (inView) {
       var progress = Math.max(0, -rect.top);
-      img.style.transform = 'translate3d(0,' + (progress * 0.35) + 'px,0) scaleX(-1)';
+      img.style.setProperty('transform', 'translate3d(0,' + (progress * 0.35) + 'px,0) scaleX(-1)', 'important');
       content.style.transform = 'translate3d(0,' + (progress * 0.16) + 'px,0)';
       content.style.opacity = String(Math.max(0, 1 - progress / (rect.height * 0.75)));
     }
