@@ -15,8 +15,8 @@
 
   Nav links currently point at clean page-style paths (/programme,
   /faculty, etc.) — update each href in Elementor's link picker once
-  the real pages exist. "Register Interest" points at the real
-  registration system already in use.
+  the real pages exist. "Register Now" points at the
+  /registration/ page.
 -->
 <div class="gas-header-root">
 <style>
@@ -164,7 +164,7 @@
     .gas-header-bar nav.links{display:none;}
     .gas-header-bar .burger{display:grid;}
   }
-  /* below this, "Register Interest" + burger no longer both fit the compact bar —
+  /* below this, "Register Now" + burger no longer both fit the compact bar —
      drop the button here and rely on the same CTA inside the mobile panel */
   @media (max-width:600px){
     .gas-header-bar .nav-right .btn-gold{display:none;}
@@ -236,7 +236,7 @@
     </nav>
 
     <div class="nav-right">
-      <a class="btn-gold" href="/registration/">Register Interest</a>
+      <a class="btn-gold" href="/registration/">Register Now</a>
       <button class="burger" id="gasBurgerBtn" aria-label="Open menu" aria-expanded="false" aria-controls="gasMobilePanel">
         <span></span>
       </button>
@@ -279,7 +279,7 @@
     </div>
     <a href="/events-calendar/">Events Calendar</a>
     <a href="/venue/">Venue</a>
-    <a class="panel-cta" href="/registration/">Register Interest</a>
+    <a class="panel-cta" href="/registration/">Register Now</a>
   </div>
 </div>
 </div>
