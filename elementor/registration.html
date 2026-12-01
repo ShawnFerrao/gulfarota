@@ -50,7 +50,7 @@
     --ease:cubic-bezier(.16,.8,.24,1);
     --fs-display-1:clamp(2.2rem,3.6vw + 1rem,3.6rem);
     --fs-display-2:clamp(1.8rem,2.4vw + 1rem,2.5rem);
-    display:block;
+    display:block;position:relative;isolation:isolate;
     background:var(--ink);color:var(--ink-text);
     font-family:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
     font-size:1rem;line-height:1.65;
@@ -88,7 +88,14 @@
   .gas-registration .section{
     position:relative;padding-block:clamp(3.5rem,7vw,5.5rem);
   }
-  .gas-registration .section > .wrap{position:relative;z-index:1;}
+  .gas-registration .section > .wrap{position:relative;z-index:2;}
+
+  /* Ambient particles: one viewport-sized canvas, above the hero photo but
+     below all text and cards. Clipped to this widget by the script so it
+     never draws over the site header or footer. */
+  .gas-registration .gas-particles{
+    position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:1;pointer-events:none;
+  }
 
   /* ---- hero / page header (real Dubai skyline photo, with a simple
      dependency-free scroll parallax — no external script/CDN involved,
@@ -109,7 +116,7 @@
       linear-gradient(100deg,rgba(0,26,63,.96) 0%,rgba(0,26,63,.9) 32%,rgba(0,26,63,.72) 60%,rgba(0,26,63,.8) 100%),
       linear-gradient(180deg,rgba(0,26,63,.75) 0%,rgba(0,26,63,.55) 35%,rgba(0,26,63,.72) 75%,rgba(0,26,63,.95) 100%);
   }
-  .gas-registration .page-header > .wrap{position:relative;z-index:1;will-change:translate,opacity;}
+  .gas-registration .page-header > .wrap{position:relative;z-index:2;will-change:translate,opacity;}
   .gas-registration .page-header h1{font-size:var(--fs-display-1);max-width:20ch;}
   .gas-registration .event-meta{
     display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1.1rem;margin-top:1.4rem;
@@ -299,6 +306,8 @@
     .gas-registration *{transition-duration:.001ms !important;}
   }
 </style>
+
+<canvas class="gas-particles" aria-hidden="true"></canvas>
 
 <!-- ============ HERO / PAGE HEADER (parallax photo) ============ -->
 <section class="section page-header" id="RegHero">
@@ -562,5 +571,72 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll);
   requestAnimationFrame(sweep);
+})();
+
+// Ambient particles: a few dozen small gold and white specks drifting slowly
+// upward, twinkling softly and shifting a little with scroll (larger specks
+// shift more, which gives some depth). Only draws while the widget is on
+// screen, and is clipped to the widget so it stays off the header/footer.
+(function(){
+  var root = document.querySelector('.gas-registration');
+  var canvas = root && root.querySelector('.gas-particles');
+  if (!canvas || !canvas.getContext) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { canvas.style.display = 'none'; return; }
+  var ctx = canvas.getContext('2d');
+  var dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var W = 0, H = 0, parts = [], lastScroll = window.scrollY;
+
+  function resize(){
+    W = window.innerWidth; H = window.innerHeight;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function spawn(p, anywhere){
+    p.x = Math.random() * W;
+    p.y = anywhere ? Math.random() * H : H + 12;
+    p.r = 0.6 + Math.random() * 1.5;
+    p.vy = -(0.08 + Math.random() * 0.22);
+    p.sway = Math.random() * Math.PI * 2;
+    p.alpha = 0.18 + Math.random() * 0.37;
+    p.tw = Math.random() * Math.PI * 2;
+    p.twSpeed = 0.006 + Math.random() * 0.014;
+    p.rgb = Math.random() < 0.7 ? '227,190,122' : '244,246,248';
+    return p;
+  }
+
+  resize();
+  var count = W < 700 ? 22 : 42;
+  for (var i = 0; i < count; i++) parts.push(spawn({}, true));
+  window.addEventListener('resize', resize);
+
+  function frame(){
+    var rect = root.getBoundingClientRect();
+    var scrollDelta = window.scrollY - lastScroll;
+    lastScroll = window.scrollY;
+
+    if (rect.bottom > 0 && rect.top < H) {
+      canvas.style.clipPath = 'inset(' + Math.max(0, rect.top) + 'px 0 ' + Math.max(0, H - rect.bottom) + 'px 0)';
+      ctx.clearRect(0, 0, W, H);
+      for (var i = 0; i < parts.length; i++) {
+        var p = parts[i];
+        p.sway += 0.01;
+        p.tw += p.twSpeed;
+        p.x += Math.sin(p.sway) * 0.15;
+        p.y += p.vy - scrollDelta * p.r * 0.12;
+        if (p.y < -12) spawn(p, false);
+        else if (p.y > H + 14) { spawn(p, false); p.y = -10; }
+        if (p.x < -12) p.x = W + 10; else if (p.x > W + 12) p.x = -10;
+
+        var a = p.alpha * (0.6 + 0.4 * Math.sin(p.tw));
+        ctx.fillStyle = 'rgba(' + p.rgb + ',' + (a * 0.16) + ')';
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 3.2, 0, 6.2832); ctx.fill();
+        ctx.fillStyle = 'rgba(' + p.rgb + ',' + a + ')';
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.2832); ctx.fill();
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
 })();
 </script>
