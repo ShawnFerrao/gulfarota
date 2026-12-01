@@ -6,20 +6,16 @@
   No header/footer markup — those come from your global Elementor
   templates.
 
-  LAYOUT: a plain stacked page — Hero, Benefits, Fees, Categories,
-  Cancellation Policy and the closing CTA run top to bottom in normal
-  document flow. No pinning, no scroll-jacking, no side navigation.
+  LAYOUT: a plain stacked page — Hero, Benefits, Fees, Cancellation
+  Policy and the closing CTA run top to bottom in normal document flow.
 
-  The only "movement" on the page lives in the Hero: a decorative
-  radial-glow + grid-line background layer uses background-attachment:
-  fixed, so it stays anchored to the viewport while the hero's own box
-  (and everything below it) scrolls normally over it — a classic,
-  JS-free parallax header. (Safari on iOS doesn't support fixed
-  background-attachment and will just scroll it normally with the
-  content — an acceptable, harmless degrade, not a broken state.)
+  The only movement is the hero photo parallax (script at the bottom).
+  It uses the standalone `translate`/`scale` CSS properties rather than
+  `transform`, because something on the live site forces
+  `transform:none !important` on images.
 
-  COLOR STRATEGY: the entire page — hero, benefits, fees, categories,
-  policy and the closing CTA — shares one single ink-navy background,
+  COLOR STRATEGY: the entire page — hero, benefits, fees, policy and
+  the closing CTA — shares one single ink-navy background,
   with no section colour changes, matching the rest of the site's dark
   registration theme. Text, card fills, borders and accents below are
   tuned for this one dark background (light text, brass-gold accents,
@@ -27,9 +23,9 @@
   rest of the site.
 
   Fee table and cancellation/refund policy are the real GAS 2027 figures.
-  "Register Interest" / "Register Now" buttons point at the live Zoho
-  Backstage tickets flow already used elsewhere on the site — update the
-  href everywhere below if that link ever changes.
+  Payment happens on Sajilni via the links on each fee card. The hero
+  and closing-CTA buttons scroll down to the fee cards (#RegFees) rather
+  than linking to a checkout directly.
 
   Self-contained: fonts, tokens and styles scoped under .gas-registration.
 -->
@@ -64,11 +60,14 @@
   .gas-registration a{color:inherit;text-decoration:none;}
   .gas-registration h1,.gas-registration h2,.gas-registration h3{margin:0;font-family:"Newsreader",Georgia,serif;font-weight:500;line-height:1.15;color:var(--on-ink);}
   .gas-registration .mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums;}
+  .gas-registration a:focus-visible,.gas-registration button:focus-visible{
+    outline:2px solid var(--brass) !important;outline-offset:3px !important;
+  }
 
   .gas-registration .wrap{max-width:var(--maxw);margin-inline:auto;padding-inline:var(--pad);width:100%;}
 
   .gas-registration .eyebrow{
-    font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.72rem;letter-spacing:.16em;
+    font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.75rem;letter-spacing:.16em;
     text-transform:uppercase;color:var(--brass-soft);display:inline-flex;align-items:center;gap:.6em;
     margin-bottom:1rem;
   }
@@ -112,6 +111,14 @@
   }
   .gas-registration .page-header > .wrap{position:relative;z-index:1;will-change:translate,opacity;}
   .gas-registration .page-header h1{font-size:var(--fs-display-1);max-width:20ch;}
+  .gas-registration .event-meta{
+    display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1.1rem;margin-top:1.4rem;
+    font-weight:600;font-size:1.05rem;color:var(--on-ink);
+  }
+  .gas-registration .event-meta span + span::before{
+    content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--brass);
+    margin-right:1.1rem;vertical-align:middle;
+  }
   .gas-registration .page-header .intro{margin-top:1.5rem;max-width:62ch;color:var(--on-ink-mist);font-size:1.05rem;}
   .gas-registration .page-header .btn-row{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2rem;}
   @media (prefers-reduced-motion:reduce){
@@ -125,8 +132,8 @@
     color:var(--brass-soft);font-size:1.05rem;
   }
   .gas-registration .scroll-hint{
-    display:inline-flex;align-items:center;gap:.6em;margin-top:clamp(2.5rem,6vw,4rem);
-    font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;
+    display:inline-flex;align-items:center;gap:.6em;margin-top:clamp(2.5rem,6vw,4rem);min-height:44px;
+    font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;
     color:var(--brass-soft);cursor:pointer;
   }
   .gas-registration .scroll-hint__notch{
@@ -147,7 +154,7 @@
     background:rgba(244,246,248,.025);transition:border-color .3s var(--ease),background .3s var(--ease);
   }
   .gas-registration a.fee-addon:hover{border-color:var(--brass-dim);background:rgba(244,246,248,.05);}
-  .gas-registration .fee-addon-label{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mist);display:block;margin-bottom:.35rem;}
+  .gas-registration .fee-addon-label{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mist);display:block;margin-bottom:.35rem;}
   .gas-registration .fee-addon-title{font-size:1.02rem;font-weight:600;font-family:"IBM Plex Sans";}
   .gas-registration .fee-addon-right{display:flex;align-items:center;gap:1.4rem;flex:none;}
   .gas-registration .fee-addon-price{font-family:"Newsreader";font-style:italic;font-weight:500;font-size:1.3rem;color:var(--brass-soft);white-space:nowrap;}
@@ -164,7 +171,7 @@
   .gas-registration .fee-card.is-featured::before{content:"";position:absolute;top:-1px;left:12px;right:12px;height:2px;background:var(--brass);border-radius:2px;}
   .gas-registration .fee-card.is-muted{border-style:dashed;background:rgba(244,246,248,.02);}
   .gas-registration .fee-card-kicker{
-    position:absolute;top:-.6rem;left:1.1rem;font-family:"IBM Plex Mono";font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;
+    position:absolute;top:-.75rem;left:1.1rem;font-family:"IBM Plex Mono";font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;
     color:var(--ink);background:var(--brass);border-radius:100px;padding:.25em .75em;
   }
   .gas-registration .fee-price-row{display:flex;flex-direction:column;gap:.25rem;}
@@ -174,19 +181,18 @@
   .gas-registration a.fee-card{cursor:pointer;}
   .gas-registration .fee-card-cta{
     margin-top:auto;padding-top:.2rem;display:inline-flex;align-items:center;gap:.45em;
-    font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--brass-soft);
+    font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--brass-soft);
   }
   .gas-registration .fee-card-cta svg{width:11px;height:11px;flex:none;transition:transform .25s var(--ease);}
   .gas-registration a.fee-card:hover .fee-card-cta svg{transform:translateX(3px);}
   .gas-registration .fee-card-note{margin-top:auto;padding-top:.2rem;font-size:.82rem;color:var(--mist);}
   .gas-registration .badge-early{
-    display:inline-block;margin-left:.6em;font-family:"IBM Plex Mono";font-size:.6rem;letter-spacing:.06em;
+    display:inline-block;margin-left:.6em;font-family:"IBM Plex Mono";font-size:.75rem;letter-spacing:.04em;
     text-transform:uppercase;color:var(--brass-soft);border:1px solid var(--brass-dim);border-radius:100px;
     padding:.2em .6em;vertical-align:middle;
   }
   .gas-registration .fee-note{margin-top:1.4rem;color:var(--mist);font-size:1rem;}
 
-  /* ---- registration category cards ---- */
   /* ---- benefits: asymmetric editorial list (not a card grid) ---- */
   .gas-registration .benefits-layout{
     display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.35fr);gap:clamp(2rem,5vw,5rem);align-items:start;
@@ -205,7 +211,7 @@
   .gas-registration .benefit-row:last-child{border-bottom:1px solid var(--hairline);}
   .gas-registration .benefit-index{
     font-family:"Newsreader",Georgia,serif;font-style:italic;font-weight:400;line-height:.85;
-    font-size:clamp(2.6rem,5vw,3.8rem);color:var(--brass-dim);min-width:2ch;
+    font-size:clamp(2.6rem,5vw,3.8rem);color:rgba(227,190,122,.62);min-width:2ch;
   }
   .gas-registration .benefit-body h3{font-size:clamp(1.25rem,1.8vw,1.5rem);margin-bottom:.6rem;}
   .gas-registration .benefit-body p{color:var(--mist);font-size:1rem;max-width:52ch;}
@@ -216,41 +222,55 @@
   .gas-registration .benefit-row--featured .benefit-index{color:var(--brass);}
   .gas-registration .benefit-tag{margin-left:0;margin-bottom:.7rem;}
 
-  .gas-registration .cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem;}
-  .gas-registration .cat-card{
-    border:1px solid var(--hairline);border-radius:12px;padding:1.5rem 1.3rem;background:rgba(244,246,248,.05);
-    display:flex;flex-direction:column;gap:.7rem;transition:transform .3s var(--ease),box-shadow .3s var(--ease),background .3s var(--ease);
+  /* ---- cancellation policy: a three-step timeline ---- */
+  .gas-registration .policy-steps{
+    list-style:none;margin:0;padding:0;position:relative;
+    display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.5rem,3vw,2.5rem);
   }
-  .gas-registration .cat-card:hover{transform:translateY(-4px);background:rgba(244,246,248,.09);box-shadow:0 14px 28px -18px rgba(0,0,0,.55);}
-  .gas-registration .cat-card h3{font-size:1.06rem;}
-  .gas-registration .cat-card .price{font-family:"Newsreader";font-style:italic;font-size:1rem;color:var(--brass-soft);font-weight:500;}
-  .gas-registration .cat-card p{color:var(--mist);font-size:1rem;}
-
-  /* ---- cancellation policy ---- */
-  .gas-registration .policy-list{
-    display:grid;grid-template-columns:repeat(2,1fr);gap:1.1rem 2.5rem;max-width:88ch;
+  .gas-registration .policy-steps::before{content:"";position:absolute;left:0;right:0;top:7px;height:1px;background:var(--hairline);}
+  .gas-registration .policy-step{position:relative;margin:0;padding-top:2.2rem;}
+  .gas-registration .policy-step::before{
+    content:"";position:absolute;top:0;left:0;width:15px;height:15px;border-radius:50%;
+    background:var(--brass);box-shadow:0 0 0 5px var(--ink);
   }
-  .gas-registration .policy-item{display:flex;gap:.85rem;align-items:flex-start;}
-  .gas-registration .policy-item .mark{flex:none;width:1.3em;color:var(--brass-soft);font-weight:600;}
-  .gas-registration .policy-item p{color:var(--ink-text);font-size:1rem;}
-  .gas-registration .policy-item a{color:var(--brass-soft);text-decoration:underline;text-underline-offset:2px;}
+  .gas-registration .policy-step--none::before{background:var(--ink);border:1.5px solid var(--brass-soft);}
+  .gas-registration .policy-when{
+    display:block;margin-bottom:.5rem;font-family:"Newsreader",Georgia,serif;font-style:italic;
+    font-size:1.35rem;line-height:1.25;color:var(--brass-soft);
+  }
+  .gas-registration .policy-what{color:var(--on-ink);font-size:1rem;max-width:32ch;}
+  .gas-registration .policy-foot{
+    margin-top:clamp(2rem,4vw,2.8rem);padding-top:1.2rem;border-top:1px solid var(--hairline);
+    color:var(--mist);font-size:1rem;max-width:72ch;
+  }
+  .gas-registration .policy-foot a{color:var(--brass-soft);text-decoration:underline;text-underline-offset:2px;}
 
-  /* ---- closing / CTA band ---- */
-  .gas-registration .cta-band .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2rem;}
-  .gas-registration .cta-band .eyebrow{color:var(--brass-soft);}
-  .gas-registration .cta-band h2{font-size:var(--fs-display-2);max-width:22ch;}
-  .gas-registration .cta-band p{color:var(--on-ink-mist);margin-top:.6rem;max-width:50ch;}
-  .gas-registration .cta-band .cta-contact-note{color:var(--mist);font-size:1rem;}
+  /* ---- closing CTA panel ---- */
+  .gas-registration .cta-panel{
+    display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(1.8rem,4vw,3.5rem);align-items:center;
+    border:1px solid var(--brass-dim);border-radius:16px;padding:clamp(1.8rem,4vw,3.2rem);
+    background:rgba(227,190,122,.05);
+  }
+  .gas-registration .cta-panel h2{font-size:var(--fs-display-2);}
+  .gas-registration .cta-panel .event-meta{margin-top:1rem;}
+  .gas-registration .cta-copy > p:last-child{margin-top:1.1rem;color:var(--on-ink-mist);max-width:56ch;}
+  .gas-registration .cta-actions{display:flex;flex-direction:column;gap:.85rem;}
+  .gas-registration .cta-actions .btn{justify-content:center;}
+  .gas-registration .cta-contact-note{color:var(--mist);font-size:1rem;margin-top:.3rem;}
   .gas-registration .btn-row{display:flex;flex-wrap:wrap;gap:1rem;}
 
   @media (max-width:980px){
     .gas-registration .benefits-layout{grid-template-columns:1fr;}
     .gas-registration .benefits-intro h2,.gas-registration .benefits-lede{max-width:none;}
-    .gas-registration .cat-grid{grid-template-columns:repeat(2,1fr);}
-    .gas-registration .policy-list{grid-template-columns:1fr;}
+    .gas-registration .cta-panel{grid-template-columns:1fr;}
   }
-  @media (max-width:600px){
-    .gas-registration .cat-grid{grid-template-columns:1fr;}
+  @media (max-width:760px){
+    .gas-registration .event-meta{flex-direction:column;align-items:flex-start;gap:.15rem;}
+    .gas-registration .event-meta span + span::before{display:none;}
+    .gas-registration .policy-steps{grid-template-columns:1fr;}
+    .gas-registration .policy-steps::before{left:7px;right:auto;top:0;bottom:0;width:1px;height:auto;}
+    .gas-registration .policy-step{padding-top:0;padding-left:2.3rem;}
+    .gas-registration .policy-what{max-width:none;}
   }
   @media (prefers-reduced-motion:reduce){
     .gas-registration *{transition-duration:.001ms !important;}
@@ -266,10 +286,11 @@
   <div class="wrap">
     <p class="eyebrow">GAS 2027 | Official registration</p>
     <h1>Join the Global Aortic &amp; Cardiovascular Community.</h1>
+    <p class="event-meta"><span>29–31 January 2027</span><span>Jumeirah Emirates Towers, Dubai</span></p>
     <p class="intro">Secure your place at the Gulf Aorta Summit 2027, an international scientific platform bringing together distinguished global faculty, leading specialists, and innovators in aortic, cardiovascular, and vascular medicine. Experience world-class scientific exchange, advanced clinical insights, emerging technologies, and meaningful professional connections within an exceptional international community.</p>
     <div class="btn-row">
-      <a class="btn btn-gold" href="https://maarefahmgt.zohobackstage.com/GulfAortaSummit#/tickets?lang=en" target="_blank" rel="noreferrer noopener">Become an Official GAS Member</a>
-      <a class="btn btn-line" href="mailto:info@gulfaorta.com?subject=GAS%202027%20—%20Registration%20Enquiry">Ask a Question</a>
+      <a class="btn btn-gold" href="#RegFees">Become an Official GAS Member</a>
+      <a class="btn btn-line" href="mailto:info@gulfaortasummit.com?subject=GAS%202027%20—%20Registration%20Enquiry">Ask a Question</a>
     </div>
     <p class="hero-tagline">Your Registration. Your Recognition. Your Global Network.</p>
     <a href="#RegBenefits" class="scroll-hint"><span class="scroll-hint__notch"></span>Discover member benefits</a>
@@ -317,7 +338,7 @@
     <div class="section-head">
       <p class="eyebrow">Registration fees</p>
       <h2>Choose the category that fits you.</h2>
-      <p class="kicker">Take advantage of Early Bird rates before they close. All fees cover full two-day access to the scientific programme, workshops, exhibition and poster area, including coffee breaks and refreshments.</p>
+      <p class="kicker">Early Bird rates close on 13 December 2026. Every registration covers full three-day access to the scientific programme, exhibition and poster area, including coffee breaks and refreshments. The hands-on workshop is booked separately.</p>
     </div>
     <a class="fee-addon" href="https://ae.sajilni.com/event/page.html?id=323&amp;accessToken=2425b5ef609dc81&amp;autoBuyClick=1" target="_blank" rel="noreferrer noopener">
       <div>
@@ -367,39 +388,6 @@
   </div>
 </section>
 
-<!-- ============ CATEGORIES ============ -->
-<section class="section" id="RegCategories">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow">Who's registering</p>
-      <h2>Built for every role at GAS 2027.</h2>
-      <p class="kicker">Whichever category applies to you, every pass covers full two-day access to the scientific programme, exhibition and poster area, including coffee breaks and refreshments.</p>
-    </div>
-    <div class="cat-grid">
-      <div class="cat-card">
-        <h3>Doctors / HCPs</h3>
-        <span class="price">From AED 515 · Early Bird</span>
-        <p>Full two-day access to the scientific programme, workshops, exhibition and poster area, including coffee breaks and refreshments.</p>
-      </div>
-      <div class="cat-card">
-        <h3>Residents &amp; Allied Health Professionals</h3>
-        <span class="price">From AED 440 · Early Bird</span>
-        <p>Full two-day access to the scientific programme, exhibition and poster area, including coffee breaks and refreshments.</p>
-      </div>
-      <div class="cat-card">
-        <h3>Trainees &amp; Students</h3>
-        <span class="price">From AED 330</span>
-        <p>Full two-day access to the scientific programme, exhibition and poster area, including coffee breaks and refreshments.</p>
-      </div>
-      <div class="cat-card">
-        <h3>Onsite Registration</h3>
-        <span class="price">From AED 1,050</span>
-        <p>For delegates registering on the day. Full two-day access to the scientific programme, exhibition and poster area, including coffee breaks and refreshments.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ============ CANCELLATION & REFUND ============ -->
 <section class="section" id="RegPolicy">
   <div class="wrap">
@@ -407,29 +395,39 @@
       <p class="eyebrow">Terms</p>
       <h2>Cancellation and refund policy.</h2>
     </div>
-    <div class="policy-list">
-      <div class="policy-item"><span class="mark">→</span><p>Everyone attending the conference must register and pay the registration fees.</p></div>
-      <div class="policy-item"><span class="mark">→</span><p>This rule does not apply to invited speakers, as the registration fee is waived for them.</p></div>
-      <div class="policy-item"><span class="mark">→</span><p>We ensure that delegates wishing to cancel and refund their registration fees are well aware of the process.</p></div>
-      <div class="policy-item"><span class="mark">→</span><p>Cancellations received 30 days prior to the event will receive a refund of the registration fees, less an administration charge of 30% of the conference fees.</p></div>
-      <div class="policy-item"><span class="mark">→</span><p>Registration cancellations must be notified in writing by email to <a href="mailto:info@gulfaorta.com">info@gulfaorta.com</a>.</p></div>
-      <div class="policy-item"><span class="mark">→</span><p>Cancellations made after this window, as well as 'no shows', are not eligible for a refund.</p></div>
-      <div class="policy-item"><span class="mark">→</span><p>Refunds will be processed one month after the event completion date.</p></div>
-    </div>
+    <ol class="policy-steps">
+      <li class="policy-step">
+        <span class="policy-when">30 days or more before the event</span>
+        <p class="policy-what">Your registration fee is refunded, less a 30% administration charge.</p>
+      </li>
+      <li class="policy-step policy-step--none">
+        <span class="policy-when">Under 30 days, or a no-show</span>
+        <p class="policy-what">Not eligible for a refund.</p>
+      </li>
+      <li class="policy-step">
+        <span class="policy-when">After the event</span>
+        <p class="policy-what">Approved refunds are processed one month after the summit closes.</p>
+      </li>
+    </ol>
+    <p class="policy-foot">Cancellations must be sent in writing to <a href="mailto:info@gulfaortasummit.com">info@gulfaortasummit.com</a>. Everyone attending must register and pay the registration fee, except invited speakers, whose fee is waived.</p>
   </div>
 </section>
 
 <!-- ============ CLOSING CTA ============ -->
 <section class="section cta-band" id="RegCta">
   <div class="wrap">
-    <div>
-      <p class="eyebrow">Global experience | Professional connections</p>
-      <h2>Explore. Connect. Advance.</h2>
-      <p>Be part of an international gathering of distinguished faculty, innovative technologies, and leading minds shaping the future of aortic and cardiovascular care. Discover the full scientific programme, faculty announcements, and registration updates through the official GAS website and social media platforms.</p>
-      <p class="cta-contact-note">For registration assistance and further information, our GAS team is available 24/7.</p>
-    </div>
-    <div class="btn-row">
-      <a class="btn btn-gold" href="https://maarefahmgt.zohobackstage.com/GulfAortaSummit#/tickets?lang=en" target="_blank" rel="noreferrer noopener">Register Now</a>
+    <div class="cta-panel">
+      <div class="cta-copy">
+        <p class="eyebrow">Global experience | Professional connections</p>
+        <h2>Explore. Connect. Advance.</h2>
+        <p class="event-meta"><span>29–31 January 2027</span><span>Jumeirah Emirates Towers, Dubai</span></p>
+        <p>Be part of an international gathering of distinguished faculty, innovative technologies, and leading minds shaping the future of aortic and cardiovascular care. Discover the full scientific programme, faculty announcements, and registration updates through the official GAS website and social media platforms.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-gold" href="#RegFees">Choose your registration</a>
+        <a class="btn btn-line" href="mailto:info@gulfaortasummit.com?subject=GAS%202027%20—%20Registration%20Enquiry">Email the GAS team</a>
+        <p class="cta-contact-note">For registration assistance and further information, our GAS team is available 24/7.</p>
+      </div>
     </div>
   </div>
 </section>
