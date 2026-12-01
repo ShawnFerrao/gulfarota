@@ -102,13 +102,13 @@
   .gas-registration .page-header-media img{
     position:absolute !important;top:-14% !important;left:0 !important;right:auto !important;bottom:auto !important;
     width:100% !important;max-width:none !important;height:128% !important;object-fit:cover !important;object-position:center 55%;
-    will-change:transform;
+    transform:scaleX(-1);will-change:transform;
   }
   .gas-registration .page-header-media .scrim{
     position:absolute;inset:0;
     background:
-      linear-gradient(100deg,rgba(0,15,36,.93) 0%,rgba(0,15,36,.8) 30%,rgba(0,15,36,.5) 58%,rgba(0,15,36,.6) 100%),
-      linear-gradient(180deg,rgba(0,15,36,.55) 0%,rgba(0,15,36,.3) 35%,rgba(0,15,36,.55) 75%,rgba(0,15,36,.92) 100%);
+      linear-gradient(100deg,rgba(0,26,63,.96) 0%,rgba(0,26,63,.9) 32%,rgba(0,26,63,.72) 60%,rgba(0,26,63,.8) 100%),
+      linear-gradient(180deg,rgba(0,26,63,.75) 0%,rgba(0,26,63,.55) 35%,rgba(0,26,63,.72) 75%,rgba(0,26,63,.95) 100%);
   }
   .gas-registration .page-header > .wrap{position:relative;z-index:1;will-change:transform,opacity;}
   .gas-registration .page-header h1{font-size:var(--fs-display-1);max-width:20ch;}
@@ -421,7 +421,7 @@
     var inView = rect.bottom > 0 && rect.top < window.innerHeight;
     if (inView) {
       var progress = Math.max(0, -rect.top);
-      img.style.transform = 'translate3d(0,' + (progress * 0.35) + 'px,0)';
+      img.style.transform = 'translate3d(0,' + (progress * 0.35) + 'px,0) scaleX(-1)';
       content.style.transform = 'translate3d(0,' + (progress * 0.16) + 'px,0)';
       content.style.opacity = String(Math.max(0, 1 - progress / (rect.height * 0.75)));
     }
