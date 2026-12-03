@@ -116,6 +116,11 @@
   .gas-home .hero-slide-centered .hero-sub{margin-inline:auto;}
   .gas-home .hero-slide-logo{height:300px;width:auto;max-width:100%;margin:1.75rem auto;display:block;}
   .gas-home .hero-slide-logo.hidden{display:none;}
+  /* slide 1 lockup: GAS mark with the name set underneath */
+  .gas-home .hero-lockup{display:flex;width:fit-content;flex-direction:column;align-items:center;gap:.6rem;margin-bottom:1.75rem;}
+  .gas-home .hero-lockup img{height:130px;width:auto;max-width:100%;display:block;}
+  .gas-home .hero-lockup img.hidden{display:none;}
+  .gas-home .hero-lockup-name{font-family:"Newsreader",Georgia,serif;font-weight:500;font-size:1.05rem;letter-spacing:.24em;text-transform:uppercase;color:var(--on-ink);white-space:nowrap;padding-left:.24em;}
   .gas-home .hero-slide-tagline{font-family:"Newsreader",Georgia,serif;font-style:italic;font-size:1.15rem;color:var(--brass-soft);margin-bottom:.75rem;}
   .gas-home .ticket{
     margin-top:clamp(2.5rem,5vw,3.5rem);border-top:1px solid rgba(227,190,122,.25);padding-top:1.6rem;
@@ -236,6 +241,8 @@
     .gas-home .hero-media img{filter:saturate(.92) brightness(.95);}
     .gas-home .hero-media .scrim{background:linear-gradient(180deg,rgba(0,26,63,.94) 0%,rgba(0,26,63,.9) 55%,rgba(0,26,63,.72) 100%);}
     .gas-home .hero-slide-logo{height:130px;}
+    .gas-home .hero-lockup img{height:90px;}
+    .gas-home .hero-lockup-name{font-size:.85rem;letter-spacing:.2em;}
     .gas-home .committee-grid{grid-template-columns:1fr;}
     .gas-home .outcomes{grid-template-columns:1fr;}
     .gas-home .facts .wrap{grid-template-columns:1fr;}
@@ -281,6 +288,10 @@
   <div class="wrap reveal-group hero-reveal">
     <div class="hero-slides">
       <div class="hero-slide is-active" data-slide="0">
+        <div class="hero-lockup reveal-item">
+          <img src="https://gulfaortasummit.com/wp-content/uploads/2026/08/Artwork_logo1_sharp_xtra-1-1-scaled-e1794239575828.png" alt="GAS" loading="eager" data-fallback="brand">
+          <span class="hero-lockup-name">Gulf Aorta Summit</span>
+        </div>
         <p class="eyebrow reveal-item">Fifth International Edition · GAS 2027</p>
         <h1 class="reveal-item">The Largest Regional Gathering in <em>Aortic &amp; Cardiovascular Care</em></h1>
         <p class="hero-sub reveal-item">Three days of live case transmission, master classes and complex-case debate — regional and international faculty convene in Dubai to set the next standard in aortic care.</p>
