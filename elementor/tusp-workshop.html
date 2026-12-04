@@ -103,7 +103,6 @@
 
   /* ---- sections ---- */
   .gas-tusp .section{padding-block:clamp(3rem,7vw,5.5rem);}
-  .gas-tusp .section-raised{background:var(--linen-raised);}
   .gas-tusp .section-head{margin-bottom:clamp(1.75rem,4vw,2.75rem);}
   .gas-tusp .section-head h2{font-size:var(--fs-display-2);max-width:26ch;color:var(--ink);}
   .gas-tusp .section-head p{margin-top:.8rem;max-width:60ch;color:var(--mist);}
@@ -124,17 +123,20 @@
   .gas-tusp .slot--break{background:var(--linen-raised);padding-inline:1rem;margin-inline:-1rem;}
   .gas-tusp .slot--break .slot-title{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--brass-ink);}
 
-  /* ---- practical stations ---- */
-  .gas-tusp .stations-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1rem 2rem;}
-  .gas-tusp .stations-time{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.88rem;color:var(--brass-ink);}
-  .gas-tusp .station-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.25rem;}
-  .gas-tusp .station{
-    background:var(--linen);border:1px solid var(--hairline);border-radius:12px;padding:1.4rem 1.4rem 1.5rem;
-    display:flex;flex-direction:column;gap:.75rem;transition:translate .3s var(--ease),border-color .3s;
+  /* phase markers inside the one timeline */
+  .gas-tusp .slot--phase{display:block;padding-block:2rem .8rem;border-bottom:1px solid var(--hairline);}
+  .gas-tusp .schedule > .slot--phase:first-child{padding-top:1.1rem;}
+  .gas-tusp .phase-label{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);font-weight:500;}
+  .gas-tusp .phase-label b{color:var(--brass-ink);font-weight:500;}
+
+  /* ---- practical stations: a slot of the same timeline ---- */
+  .gas-tusp .slot--stations{border-bottom:none;}
+  .gas-tusp .station-list{
+    grid-column:2 / -1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2rem;
+    counter-reset:station;margin-top:.6rem !important;border-top:1px solid var(--hairline);
   }
-  .gas-tusp .station:hover{translate:0 -3px;border-color:var(--brass-dim);}
-  .gas-tusp .station-num{font-family:"Newsreader",Georgia,serif;font-style:italic;font-size:2rem;line-height:1;color:var(--brass-ink);}
-  .gas-tusp .station p{color:var(--ink-text);}
+  .gas-tusp .station{display:flex;gap:1rem;align-items:baseline;padding-block:.9rem;border-bottom:1px solid var(--hairline);color:var(--ink-text);}
+  .gas-tusp .station-num{flex:none;width:2rem;font-family:"Newsreader",Georgia,serif;font-style:italic;font-size:1.35rem;line-height:1;color:var(--brass-ink);}
 
   /* ---- closing CTA ---- */
   .gas-tusp .cta-band{background:var(--ink);color:var(--on-ink);}
@@ -149,12 +151,14 @@
     .gas-tusp .fact:nth-child(n+3){border-top:1px solid var(--hairline);}
     .gas-tusp .slot{grid-template-columns:8rem 1fr;}
     .gas-tusp .slot-who{grid-column:2;}
+    .gas-tusp .station-list{grid-template-columns:1fr;}
   }
   @media (max-width:600px){
     .gas-tusp .event-meta{flex-direction:column;}
     .gas-tusp .event-meta span + span::before{content:none;}
     .gas-tusp .slot{grid-template-columns:1fr;gap:.25rem;}
     .gas-tusp .slot-who{grid-column:1;}
+    .gas-tusp .station-list{grid-column:1;}
     .gas-tusp .partner-logo{height:52px;}
   }
 </style>
@@ -207,10 +211,11 @@
   <div class="wrap">
     <div class="section-head">
       <p class="eyebrow">Course programme</p>
-      <h2>Morning lectures.</h2>
-      <p>From ultrasound physics to pleural decision-making, the morning covers the theory behind every procedure you'll practise in the afternoon.</p>
+      <h2>One day, theory to hands-on.</h2>
+      <p>The morning covers the theory behind every procedure, from ultrasound physics to pleural decision-making. After lunch you practise each one at seven hands-on stations.</p>
     </div>
     <ol class="schedule">
+      <li class="slot--phase"><span class="phase-label"><b>Morning</b> · Lectures</span></li>
       <li class="slot"><span class="slot-time">08:00 – 08:30</span><span class="slot-title">Registration &amp; breakfast</span><span class="slot-who">Ms Seema Yunus Khan</span></li>
       <li class="slot"><span class="slot-time">08:30 – 08:40</span><span class="slot-title">Introduction to the TUS-P course</span><span class="slot-who">Mr Aziz Siddiqui</span></li>
       <li class="slot"><span class="slot-time">08:40 – 09:10</span><span class="slot-title">Thoracic Ultrasound Physics</span><span class="slot-who">Dr Behnaz Mahmoodian</span></li>
@@ -224,28 +229,21 @@
       <li class="slot"><span class="slot-time">12:00 – 12:20</span><span class="slot-title">Serratus Anterior Plane Block</span><span class="slot-who">Dr Ehsan Hassan</span></li>
       <li class="slot"><span class="slot-time">12:20 – 13:00</span><span class="slot-title">Human Factors in Thoracic Interventions</span><span class="slot-who">Dr Dwynwen Roberts<span class="tag-online">Online</span></span></li>
       <li class="slot slot--break"><span class="slot-time">13:00 – 14:00</span><span class="slot-title">Lunch break</span></li>
-    </ol>
-  </div>
-</section>
-
-<!-- ============ PRACTICAL STATIONS ============ -->
-<section class="section section-raised">
-  <div class="wrap">
-    <div class="section-head stations-head">
-      <div>
-        <p class="eyebrow">Afternoon · Hands-on</p>
-        <h2>Seven practical stations.</h2>
-      </div>
-      <span class="stations-time">14:00 – 17:30 · 30 minutes per station</span>
-    </div>
-    <ol class="station-grid">
-      <li class="station"><span class="station-num">01</span><p>Ultrasound anatomy on human models and pathology scenarios.</p></li>
-      <li class="station"><span class="station-num">02</span><p>Ultrasound-guided pleural aspiration and Seldinger chest drain insertion on mannequins.</p></li>
-      <li class="station"><span class="station-num">03</span><p>Blunt dissection chest drain on a mannequin and Pleural Vent for pneumothorax.</p></li>
-      <li class="station"><span class="station-num">04</span><p>Echo in Life Support on a human model and pericardiocentesis on mannequins.</p></li>
-      <li class="station"><span class="station-num">05</span><p>Serratus anterior plane block on a human model, with needling and catheter insertion on a mannequin.</p></li>
-      <li class="station"><span class="station-num">06</span><p>Indwelling pleural catheter insertion on mannequins.</p></li>
-      <li class="station"><span class="station-num">07</span><p>Pleural biopsy using a Temno needle on a mannequin.</p></li>
+      <li class="slot--phase"><span class="phase-label"><b>Afternoon</b> · Hands-on</span></li>
+      <li class="slot slot--stations">
+        <span class="slot-time">14:00 – 17:30</span>
+        <span class="slot-title">Practical stations</span>
+        <span class="slot-who">30 minutes per station</span>
+        <ol class="station-list">
+          <li class="station"><span class="station-num">01</span><span>Ultrasound anatomy on human models and pathology scenarios.</span></li>
+          <li class="station"><span class="station-num">02</span><span>Ultrasound-guided pleural aspiration and Seldinger chest drain insertion on mannequins.</span></li>
+          <li class="station"><span class="station-num">03</span><span>Blunt dissection chest drain on a mannequin and Pleural Vent for pneumothorax.</span></li>
+          <li class="station"><span class="station-num">04</span><span>Echo in Life Support on a human model and pericardiocentesis on mannequins.</span></li>
+          <li class="station"><span class="station-num">05</span><span>Serratus anterior plane block on a human model, with needling and catheter insertion on a mannequin.</span></li>
+          <li class="station"><span class="station-num">06</span><span>Indwelling pleural catheter insertion on mannequins.</span></li>
+          <li class="station"><span class="station-num">07</span><span>Pleural biopsy using a Temno needle on a mannequin.</span></li>
+        </ol>
+      </li>
     </ol>
   </div>
 </section>
