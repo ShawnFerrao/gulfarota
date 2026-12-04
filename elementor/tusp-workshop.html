@@ -84,35 +84,34 @@
   .gas-tusp .page-header .intro{margin-top:1.4rem;max-width:60ch;color:var(--on-ink-mist);font-size:1.06rem;}
   .gas-tusp .page-header .btn-row{margin-top:2rem;}
 
-  /* ---- ECG pulse lines (decorative, navy sections only) ---- */
+  /* ---- ECG pulse line (decorative, navy sections only) ----
+     a masked track holds a wider strip that slides by exactly one tile
+     width per loop, so the motion is seamless and GPU-smooth */
   .gas-tusp .page-header,.gas-tusp .cta-band{position:relative;overflow:hidden;}
-  .gas-tusp .pulse{position:absolute;left:0;right:0;height:120px;pointer-events:none;z-index:0;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='120' viewBox='0 0 480 120'%3E%3Cpath d='M0 60H190L198 54L206 60H214L224 14L236 104L246 46L252 60H266L278 50L292 60H480' fill='none' stroke='rgb(78,166,255)' stroke-width='1.6' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E");
+  .gas-tusp .pulse{position:absolute;left:0;right:0;top:50%;height:120px;margin-top:-60px;overflow:hidden;pointer-events:none;z-index:0;}
+  .gas-tusp .pulse-line{
+    position:absolute;top:0;left:0;bottom:0;width:calc(100% + 480px);
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='120' viewBox='0 0 480 120'%3E%3Cpath d='M0 60H168C174 60 178 52 184 52C190 52 194 60 200 60H212C215 60 216 64 218 64C221 64 223 18 227 18C231 18 233 102 237 102C240 102 242 56 245 56C247 56 248 60 251 60H262C270 60 276 47 286 47C296 47 302 60 310 60H480' fill='none' stroke='rgb(78,166,255)' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E");
     background-repeat:repeat-x;background-size:480px 120px;
-    animation:gasPulse 9s linear infinite;
+    animation:gasPulse 7s linear infinite;will-change:translate;
   }
-  /* fade out behind the text column so lines never cross the copy */
+  @keyframes gasPulse{from{translate:0 0;}to{translate:-480px 0;}}
+  /* fade out behind the text so the line never crosses the copy */
   .gas-tusp .page-header .pulse{
-    -webkit-mask-image:linear-gradient(90deg,transparent 0,transparent 38%,#000 70%);
-    mask-image:linear-gradient(90deg,transparent 0,transparent 38%,#000 70%);
+    opacity:.6;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,transparent 40%,#000 70%);
+    mask-image:linear-gradient(90deg,transparent 0,transparent 40%,#000 70%);
   }
-  .gas-tusp .pulse--a{top:14%;opacity:.6;}
-  .gas-tusp .pulse--b{bottom:6%;opacity:.4;background-size:640px 160px;height:160px;animation-duration:14s;animation-direction:reverse;}
   .gas-tusp .cta-band .pulse{
-    top:50%;margin-top:-60px;opacity:.45;
+    opacity:.45;
     -webkit-mask-image:linear-gradient(90deg,transparent 30%,#000 45%,#000 55%,transparent 64%);
     mask-image:linear-gradient(90deg,transparent 30%,#000 45%,#000 55%,transparent 64%);
   }
+  .gas-tusp .cta-band > .wrap{position:relative;z-index:1;}
   @media (max-width:760px){
-    .gas-tusp .page-header .pulse{-webkit-mask-image:none;mask-image:none;}
-    .gas-tusp .pulse--a{top:-50px;opacity:.45;}
-    .gas-tusp .pulse--b{display:none;}
+    .gas-tusp .page-header .pulse{opacity:.22;-webkit-mask-image:none;mask-image:none;}
     .gas-tusp .cta-band .pulse{display:none;}
   }
-  .gas-tusp .cta-band > .wrap{position:relative;z-index:1;}
-  @keyframes gasPulse{from{background-position:0 0;}to{background-position:-480px 0;}}
-  .gas-tusp .pulse--b{animation-name:gasPulseB;}
-  @keyframes gasPulseB{from{background-position:0 0;}to{background-position:-640px 0;}}
 
   /* ---- partner strip ---- */
   .gas-tusp .partner-strip{border-bottom:1px solid var(--hairline);}
@@ -218,8 +217,7 @@
   <div class="page-header-media" aria-hidden="true">
     <img src="https://gulfaortasummit.com/wp-content/uploads/2026/12/Medical-Workshop.jpg" alt="" loading="eager" data-fallback="hero">
     <div class="scrim"></div>
-    <span class="pulse pulse--a"></span>
-    <span class="pulse pulse--b"></span>
+    <span class="pulse"><span class="pulse-line"></span></span>
   </div>
   <div class="wrap">
     <p class="eyebrow">Pre-Gulf Aorta Summit Course</p>
@@ -342,7 +340,7 @@
 
 <!-- ============ CLOSING CTA ============ -->
 <section class="cta-band">
-  <span class="pulse" aria-hidden="true"></span>
+  <span class="pulse" aria-hidden="true"><span class="pulse-line"></span></span>
   <div class="wrap">
     <div>
       <h2>Book your place on the course.</h2>
