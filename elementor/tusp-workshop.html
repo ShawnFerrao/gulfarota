@@ -1,0 +1,278 @@
+<!--
+  GULF AORTA SUMMIT — "TUSP PRE-SUMMIT WORKSHOP" PAGE (Elementor "HTML" widget)
+  ──────────────────────────────────────────────────────────────────
+  Paste into an HTML widget on its own page (suggested slug:
+  /tusp-workshop). No header/footer markup — those come from your
+  global Elementor templates.
+
+  Thoracic Ultrasound & Procedures (TUSP) course, 29 January 2027,
+  delivered with the Royal College of Emergency Medicine. Booking goes
+  to the same Sajilni add-on ticket used on /registration/ (AED 1,900).
+
+  Self-contained: fonts, tokens and styles scoped under .gas-tusp.
+-->
+<div class="gas-tusp">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,300..700;1,300..700&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@500&display=swap');
+
+  .gas-tusp{
+    --ink:#001A3F;
+    --brass:#E3BE7A;
+    --brass-soft:#F2DBA8;
+    --brass-ink:#93701E;
+    --brass-dim:rgba(227,190,122,.38);
+    --linen:#FFFFFF;
+    --linen-raised:#F2F5F8;
+    --mist:#595959;
+    --ink-text:#22344A;
+    --hairline:rgba(44,70,107,.16);
+    --on-ink:#F4F6F8;
+    --on-ink-mist:#B4C6D9;
+    --radius:2px;
+    --maxw:1180px;
+    --pad:clamp(1.25rem,4vw,3.25rem);
+    --ease:cubic-bezier(.16,.8,.24,1);
+    --fs-display-1:clamp(2.1rem,3.4vw + 1rem,3.4rem);
+    --fs-display-2:clamp(1.8rem,2.4vw + 1rem,2.5rem);
+    display:block;
+    background:var(--linen);color:var(--ink-text);
+    font-family:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    font-size:1rem;line-height:1.65;
+  }
+  .gas-tusp,.gas-tusp *,.gas-tusp *::before,.gas-tusp *::after{box-sizing:border-box;}
+  .gas-tusp p{margin:0;}
+  .gas-tusp ol,.gas-tusp ul{margin:0;padding:0;list-style:none;}
+  .gas-tusp a{color:inherit;text-decoration:none;}
+  .gas-tusp h1,.gas-tusp h2,.gas-tusp h3{margin:0;font-family:"Newsreader",Georgia,serif;font-weight:500;line-height:1.15;}
+  .gas-tusp img{max-width:100%;display:block;}
+  .gas-tusp .wrap{max-width:var(--maxw);margin-inline:auto;padding-inline:var(--pad);}
+  .gas-tusp a:focus-visible{outline:2px solid var(--brass) !important;outline-offset:3px !important;}
+
+  .gas-tusp .eyebrow{
+    font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.75rem;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--brass-ink);display:inline-flex;align-items:center;gap:.6em;
+    margin-bottom:1rem;
+  }
+  .gas-tusp .eyebrow::before{content:"";width:1.4em;height:1px;background:currentColor;display:inline-block;}
+
+  /* ---- buttons ---- */
+  .gas-tusp .btn{
+    display:inline-flex !important;align-items:center;gap:.55em;font-weight:600 !important;font-size:.9rem;letter-spacing:.02em;
+    padding:.9em 1.45em !important;border-radius:var(--radius) !important;margin:0 !important;min-height:44px;
+    text-decoration:none !important;box-shadow:none !important;
+    transition:translate .3s var(--ease),background .25s,border-color .25s,color .25s;
+  }
+  .gas-tusp .btn svg{width:16px;height:16px;flex:none;}
+  .gas-tusp .btn-gold{background:var(--brass) !important;background-color:var(--brass) !important;color:var(--ink) !important;border:1px solid var(--brass) !important;}
+  .gas-tusp .btn-gold:hover{background:var(--brass-soft) !important;background-color:var(--brass-soft) !important;border-color:var(--brass-soft) !important;translate:0 -2px;}
+  .gas-tusp .btn-line{background:transparent !important;border:1px solid rgba(244,246,248,.35) !important;color:var(--on-ink) !important;}
+  .gas-tusp .btn-line:hover{border-color:var(--brass) !important;color:var(--brass-soft) !important;}
+  .gas-tusp .btn-row{display:flex;flex-wrap:wrap;gap:1rem;}
+
+  /* ---- page header ---- */
+  .gas-tusp .page-header{position:relative;overflow:hidden;background:var(--ink);color:var(--on-ink);padding-block:clamp(3.5rem,8vw,6rem) clamp(3rem,6vw,4.5rem);}
+  .gas-tusp .page-header-media{position:absolute;inset:0;z-index:0;}
+  .gas-tusp .page-header-media img{width:100%;height:100%;object-fit:cover;object-position:center 30%;filter:saturate(.4) brightness(.4);}
+  .gas-tusp .page-header-media img.hidden{display:none;}
+  .gas-tusp .page-header-media .scrim{position:absolute;inset:0;background:linear-gradient(100deg,rgba(0,26,63,.97) 0%,rgba(0,26,63,.92) 50%,rgba(0,26,63,.75) 100%);}
+  .gas-tusp .page-header > .wrap{position:relative;z-index:1;}
+  .gas-tusp .page-header .eyebrow{color:var(--brass-soft);}
+  .gas-tusp .page-header h1{font-size:var(--fs-display-1);max-width:18ch;color:var(--on-ink);}
+  .gas-tusp .page-header h1 em{font-style:italic;font-weight:400;color:var(--brass-soft);}
+  .gas-tusp .event-meta{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;margin-top:1.4rem;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:var(--brass-soft);}
+  .gas-tusp .event-meta span + span::before{content:"·";margin-right:1.4rem;color:var(--brass-dim);}
+  .gas-tusp .page-header .intro{margin-top:1.4rem;max-width:60ch;color:var(--on-ink-mist);font-size:1.06rem;}
+  .gas-tusp .page-header .btn-row{margin-top:2rem;}
+
+  /* ---- partner strip ---- */
+  .gas-tusp .partner-strip{border-bottom:1px solid var(--hairline);}
+  .gas-tusp .partner-strip .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.25rem 2.5rem;padding-block:1.75rem;}
+  .gas-tusp .partner-label{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mist);}
+  .gas-tusp .partner-logo{height:64px;width:auto;}
+  .gas-tusp .partner-logo.hidden{display:none;}
+  .gas-tusp .partner-logo.hidden + .partner-fallback{display:block;}
+  .gas-tusp .partner-fallback{display:none;font-family:"Newsreader",Georgia,serif;font-size:1.3rem;color:#5B2A86;}
+  .gas-tusp .partner-lockup{display:flex;align-items:center;}
+
+  /* ---- at a glance ---- */
+  .gas-tusp .facts{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--hairline);}
+  .gas-tusp .fact{padding:1.6rem 1.25rem 1.6rem 0;}
+  .gas-tusp .fact + .fact{border-left:1px solid var(--hairline);padding-left:1.5rem;}
+  .gas-tusp .fact .lbl{display:block;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--brass-ink);margin-bottom:.35rem;}
+  .gas-tusp .fact .val{display:block;font-family:"Newsreader",Georgia,serif;font-size:1.3rem;line-height:1.3;color:var(--ink);}
+
+  /* ---- sections ---- */
+  .gas-tusp .section{padding-block:clamp(3rem,7vw,5.5rem);}
+  .gas-tusp .section-raised{background:var(--linen-raised);}
+  .gas-tusp .section-head{margin-bottom:clamp(1.75rem,4vw,2.75rem);}
+  .gas-tusp .section-head h2{font-size:var(--fs-display-2);max-width:26ch;color:var(--ink);}
+  .gas-tusp .section-head p{margin-top:.8rem;max-width:60ch;color:var(--mist);}
+
+  /* ---- programme timeline ---- */
+  .gas-tusp .schedule{border-top:1px solid var(--hairline);}
+  .gas-tusp .slot{
+    display:grid;grid-template-columns:9.5rem 1fr minmax(0,18rem);gap:.35rem 2rem;align-items:baseline;
+    padding-block:1.15rem;border-bottom:1px solid var(--hairline);
+  }
+  .gas-tusp .slot-time{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.88rem;color:var(--brass-ink);font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .gas-tusp .slot-title{font-family:"Newsreader",Georgia,serif;font-size:1.2rem;line-height:1.35;color:var(--ink);}
+  .gas-tusp .slot-who{font-size:.95rem;color:var(--ink-text);}
+  .gas-tusp .tag-online{
+    display:inline-block;margin-left:.5rem;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.75rem;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--ink);background:var(--brass-soft);border-radius:100px;padding:.1rem .6rem;vertical-align:1px;white-space:nowrap;
+  }
+  .gas-tusp .slot--break{background:var(--linen-raised);padding-inline:1rem;margin-inline:-1rem;}
+  .gas-tusp .slot--break .slot-title{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--brass-ink);}
+
+  /* ---- practical stations ---- */
+  .gas-tusp .stations-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1rem 2rem;}
+  .gas-tusp .stations-time{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.88rem;color:var(--brass-ink);}
+  .gas-tusp .station-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.25rem;}
+  .gas-tusp .station{
+    background:var(--linen);border:1px solid var(--hairline);border-radius:12px;padding:1.4rem 1.4rem 1.5rem;
+    display:flex;flex-direction:column;gap:.75rem;transition:translate .3s var(--ease),border-color .3s;
+  }
+  .gas-tusp .station:hover{translate:0 -3px;border-color:var(--brass-dim);}
+  .gas-tusp .station-num{font-family:"Newsreader",Georgia,serif;font-style:italic;font-size:2rem;line-height:1;color:var(--brass-ink);}
+  .gas-tusp .station p{color:var(--ink-text);}
+
+  /* ---- closing CTA ---- */
+  .gas-tusp .cta-band{background:var(--ink);color:var(--on-ink);}
+  .gas-tusp .cta-band .wrap{padding-block:clamp(3rem,6vw,4.5rem);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2rem;}
+  .gas-tusp .cta-band h2{font-size:var(--fs-display-2);max-width:20ch;color:var(--on-ink);}
+  .gas-tusp .cta-band p{color:var(--on-ink-mist);margin-top:.6rem;max-width:46ch;}
+  .gas-tusp .cta-price{font-family:"Newsreader",Georgia,serif;font-style:italic;color:var(--brass-soft);}
+
+  @media (max-width:900px){
+    .gas-tusp .facts{grid-template-columns:repeat(2,1fr);}
+    .gas-tusp .fact:nth-child(3){border-left:none;padding-left:0;}
+    .gas-tusp .fact:nth-child(n+3){border-top:1px solid var(--hairline);}
+    .gas-tusp .slot{grid-template-columns:8rem 1fr;}
+    .gas-tusp .slot-who{grid-column:2;}
+  }
+  @media (max-width:600px){
+    .gas-tusp .event-meta{flex-direction:column;}
+    .gas-tusp .event-meta span + span::before{content:none;}
+    .gas-tusp .slot{grid-template-columns:1fr;gap:.25rem;}
+    .gas-tusp .slot-who{grid-column:1;}
+    .gas-tusp .partner-logo{height:52px;}
+  }
+</style>
+
+<!-- ============ PAGE HEADER ============ -->
+<section class="page-header">
+  <div class="page-header-media" aria-hidden="true">
+    <img src="https://gulfaortasummit.com/wp-content/uploads/2026/08/Medical-tech-cover-new-scaled.jpg" alt="" loading="eager" data-fallback="hero">
+    <div class="scrim"></div>
+  </div>
+  <div class="wrap">
+    <p class="eyebrow">Pre-Gulf Aorta Summit Course</p>
+    <h1>Thoracic Ultrasound <em>&amp; Procedures</em> (TUSP)</h1>
+    <p class="event-meta"><span>Dubai</span><span>29th January 2027</span><span>08:00 – 17:30</span></p>
+    <p class="intro">A full-day hands-on course ahead of the Gulf Aorta Summit, delivered with the Royal College of Emergency Medicine. Morning lectures, then an afternoon rotating through seven practical stations on human models and mannequins.</p>
+    <div class="btn-row">
+      <a class="btn btn-gold" href="https://ae.sajilni.com/event/page.html?id=323&amp;accessToken=2425b5ef609dc81&amp;autoBuyClick=1" target="_blank" rel="noreferrer noopener">Book the Workshop
+        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a class="btn btn-line" href="#TuspProgramme">View the Programme</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PARTNER STRIP (RCEM logo) ============ -->
+<section class="partner-strip">
+  <div class="wrap">
+    <span class="partner-label">Delivered in partnership with</span>
+    <div class="partner-lockup">
+      <img class="partner-logo" src="https://gulfaortasummit.com/wp-content/uploads/2026/12/RCEM-Photoroom.webp" alt="Royal College of Emergency Medicine" loading="eager" data-fallback="self">
+      <span class="partner-fallback">Royal College of Emergency Medicine</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AT A GLANCE ============ -->
+<section>
+  <div class="wrap">
+    <div class="facts">
+      <div class="fact"><span class="lbl">Date</span><span class="val">Friday 29 January 2027</span></div>
+      <div class="fact"><span class="lbl">Time</span><span class="val">08:00 – 17:30</span></div>
+      <div class="fact"><span class="lbl">Format</span><span class="val">Lectures + 7 hands-on stations</span></div>
+      <div class="fact"><span class="lbl">Fee</span><span class="val">AED 1,900</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COURSE PROGRAMME ============ -->
+<section class="section" id="TuspProgramme">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Course programme</p>
+      <h2>Morning lectures.</h2>
+      <p>From ultrasound physics to pleural decision-making, the morning covers the theory behind every procedure you'll practise in the afternoon.</p>
+    </div>
+    <ol class="schedule">
+      <li class="slot"><span class="slot-time">08:00 – 08:30</span><span class="slot-title">Registration &amp; breakfast</span><span class="slot-who">Ms Seema Yunus Khan</span></li>
+      <li class="slot"><span class="slot-time">08:30 – 08:40</span><span class="slot-title">Introduction to the TUS-P course</span><span class="slot-who">Mr Aziz Siddiqui</span></li>
+      <li class="slot"><span class="slot-time">08:40 – 09:10</span><span class="slot-title">Thoracic Ultrasound Physics</span><span class="slot-who">Dr Behnaz Mahmoodian</span></li>
+      <li class="slot"><span class="slot-time">09:10 – 09:50</span><span class="slot-title">Thoracic Ultrasound in Practice</span><span class="slot-who">Dr Justin Kirk-Bailey</span></li>
+      <li class="slot"><span class="slot-time">09:50 – 10:35</span><span class="slot-title">Decision Making in Pleural Disease</span><span class="slot-who">Dr David McCracken</span></li>
+      <li class="slot"><span class="slot-time">10:35 – 10:45</span><span class="slot-title">Q&amp;A Session</span><span class="slot-who">Mr Aziz Siddiqui, Dr David McCracken, Dr Justin Kirk-Bailey, Dr Behnaz Mahmoodian</span></li>
+      <li class="slot slot--break"><span class="slot-time">10:45 – 11:00</span><span class="slot-title">Coffee break</span></li>
+      <li class="slot"><span class="slot-time">11:00 – 11:15</span><span class="slot-title">Indwelling Pleural Catheter</span><span class="slot-who">Dr Dinesh Addala</span></li>
+      <li class="slot"><span class="slot-time">11:15 – 11:30</span><span class="slot-title">Pleural Biopsy</span><span class="slot-who">Dr Helen Meredith</span></li>
+      <li class="slot"><span class="slot-time">11:30 – 12:00</span><span class="slot-title">Echo in Life Support &amp; Pericardiocentesis</span><span class="slot-who">Dr Irphan Yonis</span></li>
+      <li class="slot"><span class="slot-time">12:00 – 12:20</span><span class="slot-title">Serratus Anterior Plane Block</span><span class="slot-who">Dr Ehsan Hassan</span></li>
+      <li class="slot"><span class="slot-time">12:20 – 13:00</span><span class="slot-title">Human Factors in Thoracic Interventions</span><span class="slot-who">Dr Dwynwen Roberts<span class="tag-online">Online</span></span></li>
+      <li class="slot slot--break"><span class="slot-time">13:00 – 14:00</span><span class="slot-title">Lunch break</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ PRACTICAL STATIONS ============ -->
+<section class="section section-raised">
+  <div class="wrap">
+    <div class="section-head stations-head">
+      <div>
+        <p class="eyebrow">Afternoon · Hands-on</p>
+        <h2>Seven practical stations.</h2>
+      </div>
+      <span class="stations-time">14:00 – 17:30 · 30 minutes per station</span>
+    </div>
+    <ol class="station-grid">
+      <li class="station"><span class="station-num">01</span><p>Ultrasound anatomy on human models and pathology scenarios.</p></li>
+      <li class="station"><span class="station-num">02</span><p>Ultrasound-guided pleural aspiration and Seldinger chest drain insertion on mannequins.</p></li>
+      <li class="station"><span class="station-num">03</span><p>Blunt dissection chest drain on a mannequin and Pleural Vent for pneumothorax.</p></li>
+      <li class="station"><span class="station-num">04</span><p>Echo in Life Support on a human model and pericardiocentesis on mannequins.</p></li>
+      <li class="station"><span class="station-num">05</span><p>Serratus anterior plane block on a human model, with needling and catheter insertion on a mannequin.</p></li>
+      <li class="station"><span class="station-num">06</span><p>Indwelling pleural catheter insertion on mannequins.</p></li>
+      <li class="station"><span class="station-num">07</span><p>Pleural biopsy using a Temno needle on a mannequin.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ CLOSING CTA ============ -->
+<section class="cta-band">
+  <div class="wrap">
+    <div>
+      <h2>Book your place on the TUSP course.</h2>
+      <p>The workshop is <span class="cta-price">AED 1,900</span> and is booked separately from summit registration.</p>
+    </div>
+    <div class="btn-row">
+      <a class="btn btn-gold" href="https://ae.sajilni.com/event/page.html?id=323&amp;accessToken=2425b5ef609dc81&amp;autoBuyClick=1" target="_blank" rel="noreferrer noopener">Book the Workshop</a>
+      <a class="btn btn-line" href="/registration/">Summit Registration</a>
+    </div>
+  </div>
+</section>
+</div>
+
+<script>
+(function(){
+  // delegated, capture-phase image-fallback handler (no inline onerror= attributes
+  // — some hosts' security plugins flag inline event-handler attributes as XSS)
+  document.addEventListener('error', function(e){
+    var img = e.target;
+    if (!img || img.tagName !== 'IMG' || !img.dataset || !img.dataset.fallback) return;
+    img.classList.add('hidden');
+  }, true);
+})();
+</script>
