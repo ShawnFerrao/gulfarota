@@ -81,17 +81,19 @@
   .gas-footer .contact-icon{flex:none;width:14px;height:14px;color:var(--brass-soft);}
 
   /* ---- nav groups within a footer column (mirrors header dropdown groups) ---- */
-  .gas-footer .foot-col .nav-group{margin-bottom:1.1rem;position:relative;}
+  .gas-footer .foot-col .nav-group{margin-bottom:.75rem;position:relative;}
   .gas-footer .foot-col .nav-group:last-child{margin-bottom:0;}
   .gas-footer .foot-col .nav-group.has-flyout{width:fit-content;}
+  /* group triggers look exactly like the plain links beside them */
   .gas-footer .foot-col .nav-group-label{
-    display:flex;align-items:center;gap:.4em;width:fit-content;white-space:nowrap;
-    font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.66rem;letter-spacing:.1em;
-    text-transform:uppercase;color:var(--on-ink-mist) !important;opacity:.7;margin-bottom:.6rem;
-    transition:opacity .2s,color .2s;
+    display:flex;align-items:center;gap:.45em;width:fit-content;white-space:nowrap;
+    font-family:inherit !important;font-size:.92rem !important;font-weight:400 !important;letter-spacing:normal !important;
+    text-transform:none !important;line-height:inherit !important;color:inherit !important;
+    background:none !important;border:0 !important;padding:0 !important;margin:0 !important;box-shadow:none !important;
+    cursor:pointer;transition:color .25s;
   }
   .gas-footer .foot-col .nav-group.has-flyout:hover .nav-group-label,
-  .gas-footer .foot-col .nav-group.has-flyout:focus-within .nav-group-label{opacity:1;color:var(--brass-soft) !important;}
+  .gas-footer .foot-col .nav-group.has-flyout:focus-within .nav-group-label{color:var(--link) !important;}
   .gas-footer .foot-col .nav-group-label .chevron{width:9px;height:9px;flex:none;transition:transform .25s var(--ease);}
   .gas-footer .foot-col .nav-group.has-flyout:hover .chevron,
   .gas-footer .foot-col .nav-group.has-flyout:focus-within .chevron{transform:translateX(3px);}
@@ -120,8 +122,10 @@
   @media (max-width:760px){
     .gas-footer .foot-col .nav-group.has-flyout .flyout{
       position:static;opacity:1;visibility:visible;pointer-events:auto;transform:none;
-      background:none;border:0;padding:0;backdrop-filter:none;-webkit-backdrop-filter:none;
+      background:none;border:0;padding:.6rem 0 0 .9rem;backdrop-filter:none;-webkit-backdrop-filter:none;
     }
+    /* sub-links are already listed underneath on phones, so no arrow */
+    .gas-footer .foot-col .nav-group-label .chevron{display:none;}
   }
 
   .gas-footer .foot-bottom{
