@@ -139,6 +139,14 @@
 
   /* ---- about the course ---- */
   .gas-tusp .section-raised{background:var(--linen-raised);}
+  .gas-tusp .about-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,3rem);align-items:center;margin-bottom:clamp(1.75rem,4vw,2.75rem);}
+  .gas-tusp .about-intro .section-head{margin-bottom:0;}
+  .gas-tusp .about-media{align-self:stretch;min-height:260px;position:relative;}
+  .gas-tusp .about-media img{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;border-radius:0 12px 12px 0;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%);mask-image:linear-gradient(90deg,transparent 0,#000 30%);
+  }
+  .gas-tusp .about-media img.hidden{display:none;}
   .gas-tusp .about-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:1.5rem;align-items:start;}
   .gas-tusp .about-side{display:flex;flex-direction:column;gap:1.5rem;}
   .gas-tusp .panel{background:var(--linen);border:1px solid var(--hairline);border-radius:12px;padding:clamp(1.4rem,3vw,2rem);}
@@ -195,6 +203,9 @@
 
   @media (max-width:900px){
     .gas-tusp .about-grid{grid-template-columns:1fr;}
+    .gas-tusp .about-intro{grid-template-columns:1fr;}
+    .gas-tusp .about-media{min-height:0;aspect-ratio:16/9;}
+    .gas-tusp .about-media img{border-radius:0 0 12px 12px;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 30%);mask-image:linear-gradient(180deg,transparent 0,#000 30%);}
     .gas-tusp .facts{grid-template-columns:repeat(2,1fr);}
     .gas-tusp .fact:nth-child(3){border-left:none;padding-left:0;}
     .gas-tusp .fact:nth-child(n+3){border-top:1px solid var(--hairline);}
@@ -259,10 +270,15 @@
 <!-- ============ ABOUT THE COURSE ============ -->
 <section class="section section-raised" id="TuspAbout">
   <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow">Course description</p>
-      <h2>Safe, efficient techniques for treating pleural pathology.</h2>
-      <p>This course provides emergency and respiratory physicians with safe and efficient techniques for treating pleural pathology. It was specifically designed for emergency care environments, filling a practical skills gap for thoracic procedures with ultrasound guidance.</p>
+    <div class="about-intro">
+      <div class="section-head">
+        <p class="eyebrow">Course description</p>
+        <h2>Safe, efficient techniques for treating pleural pathology.</h2>
+        <p>This course provides emergency and respiratory physicians with safe and efficient techniques for treating pleural pathology. It was specifically designed for emergency care environments, filling a practical skills gap for thoracic procedures with ultrasound guidance.</p>
+      </div>
+      <div class="about-media" aria-hidden="true">
+        <img src="https://gulfaortasummit.com/wp-content/uploads/2026/12/pexels-mart-production-7089629-scaled-e1796416747659.jpg" alt="" loading="lazy" data-fallback="self">
+      </div>
     </div>
     <div class="about-grid">
       <div class="panel">
