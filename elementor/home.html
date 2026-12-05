@@ -214,13 +214,14 @@
   .gas-home .collab-rows:focus-within .collab-track{animation-play-state:paused;}
   @keyframes gasCollab{from{translate:0 0;}to{translate:-50% 0;}}
   .gas-home .collab-tile{
-    flex:none;width:200px;height:112px;margin-right:1.25rem;display:grid;place-items:center;overflow:hidden;position:relative;
+    flex:none;width:200px;height:112px;margin-right:1.25rem;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;
     background:#fff;border-radius:12px;padding:.6rem .9rem;
     box-shadow:0 0 0 1px var(--hairline),0 10px 22px -18px rgba(0,26,63,.25);
     transition:box-shadow .3s,translate .3s var(--ease);
   }
   .gas-home .collab-tile:hover{translate:0 -3px;box-shadow:0 0 0 1px var(--brass-dim),0 16px 28px -18px rgba(0,26,63,.3);}
-  .gas-home .collab-tile img{width:100%;height:100%;object-fit:contain;}
+  /* logo always fits whole inside the card's padding, whatever its shape */
+  .gas-home .collab-tile img{position:absolute;top:.6rem;right:.9rem;bottom:.6rem;left:.9rem;width:calc(100% - 1.8rem);height:calc(100% - 1.2rem);object-fit:contain;object-position:center;}
   .gas-home .collab-tile img.hidden{display:none;}
   .gas-home .collab-name{display:none;font-size:.82rem;font-weight:600;text-align:center;line-height:1.3;color:var(--ink-text);}
   .gas-home .collab-tile img.hidden + .collab-name{display:block;}
@@ -501,7 +502,7 @@
   <div class="collab-rows" aria-label="Collaborating organisations">
     <div class="collab-row">
       <ul class="collab-track">
-          <li class="collab-tile"><img src="https://gulfaortasummit.com/wp-content/uploads/2026/11/Aortic-Dissection-Association-scaled.jpeg" alt="Aortic Dissection Awareness" loading="lazy" data-fallback="self" style="transform:scale(1.7);"><span class="collab-name">Aortic Dissection Awareness</span></li>
+          <li class="collab-tile"><img src="https://gulfaortasummit.com/wp-content/uploads/2026/11/Aortic-Dissection-Association-scaled.jpeg" alt="Aortic Dissection Awareness" loading="lazy" data-fallback="self"><span class="collab-name">Aortic Dissection Awareness</span></li>
           <li class="collab-tile"><img src="https://gulfaortasummit.com/wp-content/uploads/2026/11/Think-Aorta-Logo.jpg" alt="THINK AORTA" loading="lazy" data-fallback="self"><span class="collab-name">THINK AORTA</span></li>
           <li class="collab-tile"><img src="https://gulfaortasummit.com/wp-content/uploads/2026/11/The-Marfan-Foundation.jpeg" alt="The Marfan Foundation" loading="lazy" data-fallback="self"><span class="collab-name">The Marfan Foundation</span></li>
           <li class="collab-tile"><img src="https://gulfaortasummit.com/wp-content/uploads/2026/11/GIS.jpeg" alt="GIS — Gulf Intervention Society" loading="lazy" data-fallback="self"><span class="collab-name">GIS — Gulf Intervention Society</span></li>
@@ -525,12 +526,12 @@
           <li class="collab-tile"><img src="https://gulfaortasummit.com/wp-content/uploads/2026/11/Leminciau-Medical-Center-Hostpital.jpeg" alt="Clemenceau Medical Center Hospital — Dubai" loading="lazy" data-fallback="self"><span class="collab-name">Clemenceau Medical Center Hospital — Dubai</span></li>
           <li class="collab-tile"><img src="https://gulfaortasummit.com/wp-content/uploads/2026/11/DR-Sulaiman-Al-Habib.jpeg" alt="Dr Suliman Al Habib Medical Group" loading="lazy" data-fallback="self"><span class="collab-name">Dr Suliman Al Habib Medical Group</span></li>
           <li class="collab-tile"><img src="https://gulfaortasummit.com/wp-content/uploads/2026/11/HVC.jpeg" alt="HVC — Life From Heart" loading="lazy" data-fallback="self"><span class="collab-name">HVC — Life From Heart</span></li>
-          <li class="collab-tile"><img src="https://gulfaortasummit.com/wp-content/uploads/2026/11/Thumbay-Hospital.jpeg" alt="Thumbay Hospital" loading="lazy" data-fallback="self" style="transform:scale(1.4);"><span class="collab-name">Thumbay Hospital</span></li>
-          <li class="collab-tile"><img src="https://gulfaortasummit.com/wp-content/uploads/2026/11/Saudi-German-Hospital.jpeg" alt="Saudi German Health" loading="lazy" data-fallback="self" style="transform:scale(1.4);"><span class="collab-name">Saudi German Health</span></li>
-          <li class="collab-tile"><img src="https://gulfaortasummit.com/wp-content/uploads/2026/11/Valiant-Clinic-and-Hospital.webp" alt="Valiant Clinic &amp; Hospital" loading="lazy" data-fallback="self" style="transform:scale(1.4);"><span class="collab-name">Valiant Clinic &amp; Hospital</span></li>
+          <li class="collab-tile"><img src="https://gulfaortasummit.com/wp-content/uploads/2026/11/Thumbay-Hospital.jpeg" alt="Thumbay Hospital" loading="lazy" data-fallback="self"><span class="collab-name">Thumbay Hospital</span></li>
+          <li class="collab-tile"><img src="https://gulfaortasummit.com/wp-content/uploads/2026/11/Saudi-German-Hospital.jpeg" alt="Saudi German Health" loading="lazy" data-fallback="self"><span class="collab-name">Saudi German Health</span></li>
+          <li class="collab-tile"><img src="https://gulfaortasummit.com/wp-content/uploads/2026/11/Valiant-Clinic-and-Hospital.webp" alt="Valiant Clinic &amp; Hospital" loading="lazy" data-fallback="self"><span class="collab-name">Valiant Clinic &amp; Hospital</span></li>
           <li class="collab-tile"><img src="https://gulfaortasummit.com/wp-content/uploads/2026/11/UAEU.jpg" alt="United Arab Emirates University" loading="lazy" data-fallback="self"><span class="collab-name">United Arab Emirates University</span></li>
-          <li class="collab-tile"><img src="https://gulfaortasummit.com/wp-content/uploads/2026/11/Gulf-Medical-University.webp" alt="Gulf Medical University" loading="lazy" data-fallback="self" style="transform:scale(1.4);"><span class="collab-name">Gulf Medical University</span></li>
-          <li class="collab-tile"><img src="https://gulfaortasummit.com/wp-content/uploads/2026/11/Kings-College-London.jpeg" alt="King's College Hospital London" loading="lazy" data-fallback="self" style="transform:scale(1.4);"><span class="collab-name">King's College Hospital London</span></li>
+          <li class="collab-tile"><img src="https://gulfaortasummit.com/wp-content/uploads/2026/11/Gulf-Medical-University.webp" alt="Gulf Medical University" loading="lazy" data-fallback="self"><span class="collab-name">Gulf Medical University</span></li>
+          <li class="collab-tile"><img src="https://gulfaortasummit.com/wp-content/uploads/2026/11/Kings-College-London.jpeg" alt="King's College Hospital London" loading="lazy" data-fallback="self"><span class="collab-name">King's College Hospital London</span></li>
           <li class="collab-tile"><img src="https://gulfaortasummit.com/wp-content/uploads/2026/11/University-of-Sharjah.png" alt="University of Sharjah" loading="lazy" data-fallback="self"><span class="collab-name">University of Sharjah</span></li>
           <li class="collab-tile"><img src="https://gulfaortasummit.com/wp-content/uploads/2026/11/Ajman-University.jpeg" alt="Ajman University" loading="lazy" data-fallback="self"><span class="collab-name">Ajman University</span></li>
           <li class="collab-tile"><img src="https://gulfaortasummit.com/wp-content/uploads/2026/11/Gaziantep-University.jpeg" alt="Gaziantep Üniversitesi" loading="lazy" data-fallback="self"><span class="collab-name">Gaziantep Üniversitesi</span></li>
