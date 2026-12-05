@@ -221,7 +221,7 @@
   }
   .gas-home .collab-tile:hover{translate:0 -3px;box-shadow:0 0 0 1px var(--brass-dim),0 16px 28px -18px rgba(0,26,63,.3);}
   /* logo always fits whole inside the card's padding, whatever its shape */
-  .gas-home .collab-tile img{position:absolute;top:.6rem;right:.9rem;bottom:.6rem;left:.9rem;width:calc(100% - 1.8rem);height:calc(100% - 1.2rem);object-fit:contain;object-position:center;}
+  .gas-home .collab-tile img{transform-origin:50% 50%;position:absolute;top:.6rem;right:.9rem;bottom:.6rem;left:.9rem;width:calc(100% - 1.8rem);height:calc(100% - 1.2rem);object-fit:contain;object-position:center;}
   .gas-home .collab-tile img.hidden{display:none;}
   .gas-home .collab-name{display:none;font-size:.82rem;font-weight:600;text-align:center;line-height:1.3;color:var(--ink-text);}
   .gas-home .collab-tile img.hidden + .collab-name{display:block;}
@@ -639,6 +639,34 @@
     Array.prototype.slice.call(t.children).forEach(function(li){
       var c=li.cloneNode(true);c.setAttribute('aria-hidden','true');t.appendChild(c);
     });
+  });
+
+  // collaborators slider: many logo files carry wide white margins, which
+  // makes them look tiny in a small card. Measure each logo's visible ink
+  // (non-white, non-transparent pixels) and zoom/centre it to fill the card.
+  // Logos are on this site's own domain, so the canvas can read them; if it
+  // can't (e.g. a logo hosted elsewhere), the logo is simply left as is.
+  function gasTrimLogo(img){
+    try{
+      var iw=img.naturalWidth,ih=img.naturalHeight;if(!iw||!ih)return;
+      var k=Math.min(1,240/Math.max(iw,ih)),cw=Math.max(1,Math.round(iw*k)),ch=Math.max(1,Math.round(ih*k));
+      var cv=document.createElement('canvas');cv.width=cw;cv.height=ch;
+      var cx=cv.getContext('2d',{willReadFrequently:true});cx.drawImage(img,0,0,cw,ch);
+      var d=cx.getImageData(0,0,cw,ch).data,x0=cw,y0=ch,x1=-1,y1=-1;
+      for(var y=0;y<ch;y++)for(var x=0;x<cw;x++){
+        var i=(y*cw+x)*4;
+        if(d[i+3]>40&&(d[i]<232||d[i+1]<232||d[i+2]<232)){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;}
+      }
+      if(x1<0)return;
+      var W=img.clientWidth,H=img.clientHeight,sc=Math.min(W/iw,H/ih),dw=iw*sc,dh=ih*sc,ox=(W-dw)/2,oy=(H-dh)/2;
+      var bx0=ox+x0/cw*dw,bx1=ox+(x1+1)/cw*dw,by0=oy+y0/ch*dh,by1=oy+(y1+1)/ch*dh;
+      var z=Math.min(W/(bx1-bx0),H/(by1-by0),3.2);if(z<1.04)return;
+      var tx=W/2-(bx0+bx1)/2,ty=H/2-(by0+by1)/2;
+      img.style.transform='scale('+z.toFixed(3)+') translate('+tx.toFixed(1)+'px,'+ty.toFixed(1)+'px)';
+    }catch(e){}
+  }
+  document.querySelectorAll('.gas-home .collab-tile img').forEach(function(img){
+    if(img.complete&&img.naturalWidth)gasTrimLogo(img);else img.addEventListener('load',function(){gasTrimLogo(img);});
   });
 
   // hero slider: two slides (headline / GAS 2027 logo) sharing the same
