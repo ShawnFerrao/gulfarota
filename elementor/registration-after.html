@@ -1,0 +1,609 @@
+<!--
+  GULF AORTA SUMMIT — REGISTRATION PAGE (Elementor "HTML" widget)
+  ────────────────────────────────────────────────────────────
+  Paste into an HTML widget on its own page (slug: /registration,
+  the site's "Register Now" page). No header/footer markup — those come
+  from your global Elementor templates.
+
+  ORDER: Hero → Fees → Benefits → Cancellation policy → closing CTA.
+  Fees sit straight after the hero because choosing a category and paying
+  is what visitors come here to do.
+
+  MOTION: hero photo parallax, hero entrance, scroll-in reveals and the
+  ambient particles (scripts at the bottom). Uses the standalone
+  `translate`/`scale` properties rather than `transform`, because the
+  live site forces `transform:none !important` on images.
+
+  EARLY BIRD: the page ships showing Early Bird prices. A small script
+  switches every card to its regular price after 13 Dec 2026 (Dubai time)
+  and counts down the days until then, so the page never shows an expired
+  rate. The regular price for each card lives in its data-regular attribute.
+
+  Fee table and cancellation/refund policy are the real GAS 2027 figures
+  (all prices include 5% VAT). Payment happens on Sajilni via each card.
+
+  Self-contained: fonts, tokens and styles scoped under .gas-registration.
+-->
+<div class="gas-registration">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
+
+  .gas-registration{
+    --ink:#001A3F;
+    --ink-raised:#062452;
+    --brass:#E3BE7A;
+    --brass-soft:#F2DBA8;
+    --brass-dim:rgba(227,190,122,.42);
+    --brass-wash:rgba(227,190,122,.07);
+    --text:#F4F6F8;
+    --mist:#A9BED4;
+    --hairline:rgba(244,246,248,.14);
+    --hairline-strong:rgba(244,246,248,.26);
+    --panel:rgba(244,246,248,.045);
+    --panel-hover:rgba(244,246,248,.075);
+    --radius-btn:4px;
+    --radius-card:14px;
+    --maxw:1180px;
+    --pad:clamp(1.25rem,4vw,3.25rem);
+    --ease:cubic-bezier(.16,1,.3,1);
+    --fs-display-1:clamp(2.4rem,3.8vw + 1rem,4rem);
+    --fs-display-2:clamp(1.85rem,2.2vw + 1rem,2.6rem);
+    display:block;position:relative;isolation:isolate;
+    background:var(--ink);color:var(--text);
+    font-family:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    font-size:1rem;line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  .gas-registration,.gas-registration *,.gas-registration *::before,.gas-registration *::after{box-sizing:border-box;}
+  .gas-registration ::selection{background:var(--brass);color:var(--ink);}
+  .gas-registration p{margin:0;}
+  .gas-registration ol,.gas-registration ul{margin:0;padding:0;list-style:none;}
+  .gas-registration a{color:inherit;text-decoration:none;}
+  .gas-registration h1,.gas-registration h2,.gas-registration h3{
+    margin:0;font-family:"Newsreader",Georgia,serif;font-weight:500;line-height:1.12;color:var(--text);
+    letter-spacing:-.01em;text-wrap:balance;
+  }
+  .gas-registration a:focus-visible{outline:2px solid var(--brass) !important;outline-offset:3px !important;border-radius:var(--radius-btn);}
+  .gas-registration .wrap{max-width:var(--maxw);margin-inline:auto;padding-inline:var(--pad);width:100%;}
+
+  /* ---- buttons ---- */
+  .gas-registration .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:48px;
+    font-weight:600;font-size:.95rem;letter-spacing:.01em;line-height:1.2;
+    padding:.85em 1.5em;border-radius:var(--radius-btn);border:1px solid transparent;
+    transition:translate .4s var(--ease),background-color .25s,border-color .25s,color .25s;
+  }
+  .gas-registration .btn svg{width:16px;height:16px;flex:none;transition:translate .3s var(--ease);}
+  .gas-registration .btn:hover{translate:0 -2px;}
+  .gas-registration .btn:hover svg{translate:3px 0;}
+  .gas-registration .btn:active{translate:0 0;}
+  .gas-registration .btn-gold{background:var(--brass) !important;color:var(--ink) !important;}
+  .gas-registration .btn-gold:hover{background:var(--brass-soft) !important;}
+  .gas-registration .btn-line{border-color:var(--hairline-strong) !important;color:var(--text) !important;}
+  .gas-registration .btn-line:hover{border-color:var(--brass) !important;color:var(--brass-soft) !important;}
+
+  /* ---- sections ---- */
+  .gas-registration .section{position:relative;padding-block:clamp(4rem,8vw,6.5rem);}
+  .gas-registration .section > .wrap{position:relative;z-index:2;}
+  .gas-registration .section-head{margin-bottom:clamp(2rem,4vw,3rem);max-width:62ch;}
+  .gas-registration .section-head h2{font-size:var(--fs-display-2);}
+  .gas-registration .section-head p{margin-top:1rem;color:var(--mist);font-size:1.05rem;}
+
+  /* Ambient particles: one viewport-sized canvas, above the hero photo but
+     below all text and cards; clipped to this widget by the script. */
+  .gas-registration .gas-particles{position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:1;pointer-events:none;}
+
+  /* ---- hero ---- */
+  .gas-registration .page-header{
+    position:relative;overflow:hidden;display:flex;align-items:center;
+    min-height:82vh;min-height:82svh;padding-block:clamp(4.5rem,9vw,7rem) clamp(3.5rem,7vw,5rem);
+  }
+  @media (max-height:640px){.gas-registration .page-header{min-height:auto;}}
+  .gas-registration .page-header-media{position:absolute !important;inset:0 !important;z-index:0 !important;overflow:hidden;}
+  .gas-registration .page-header-media img{
+    position:absolute !important;top:-14% !important;left:0 !important;right:auto !important;bottom:auto !important;
+    width:100% !important;max-width:none !important;height:128% !important;object-fit:cover !important;object-position:center 55%;
+    scale:-1 1 !important;will-change:scale,translate;
+  }
+  .gas-registration .page-header-media .scrim{
+    position:absolute;inset:0;
+    background:
+      linear-gradient(100deg,rgba(0,26,63,.97) 0%,rgba(0,26,63,.9) 36%,rgba(0,26,63,.66) 64%,rgba(0,26,63,.78) 100%),
+      linear-gradient(180deg,rgba(0,26,63,.7) 0%,rgba(0,26,63,.4) 40%,rgba(0,26,63,.7) 78%,var(--ink) 100%);
+  }
+  .gas-registration .page-header > .wrap{position:relative;z-index:2;will-change:translate,opacity;}
+  .gas-registration .page-header h1{font-size:var(--fs-display-1);max-width:17ch;letter-spacing:-.02em;}
+  .gas-registration .event-meta{
+    display:flex;flex-wrap:wrap;align-items:center;gap:.35rem 1.1rem;margin-top:1.5rem;
+    font-weight:500;font-size:1.05rem;color:var(--text);
+  }
+  .gas-registration .event-meta span + span::before{
+    content:"";display:inline-block;width:4px;height:4px;border-radius:50%;background:var(--brass);
+    margin-right:1.1rem;vertical-align:middle;translate:0 -2px;
+  }
+  .gas-registration .page-header .intro{margin-top:1.4rem;max-width:60ch;color:var(--mist);font-size:1.06rem;}
+  .gas-registration .hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.9rem 1rem;margin-top:2.2rem;}
+  .gas-registration .deadline{
+    display:inline-flex;align-items:center;gap:.5rem;font-size:.92rem;font-weight:500;color:var(--brass-soft);
+    font-variant-numeric:tabular-nums;
+  }
+  .gas-registration .deadline svg{width:16px;height:16px;flex:none;}
+  .gas-registration .is-earlybird-closed .deadline svg{display:none;}
+  .gas-registration .hero-actions .deadline{margin-left:.4rem;}
+  .gas-registration .hero-tagline{
+    margin-top:2.4rem;padding-top:1.2rem;border-top:1px solid var(--hairline);max-width:34rem;
+    font-family:"Newsreader",Georgia,serif;font-style:italic;font-size:1.15rem;color:var(--brass-soft);
+  }
+
+  /* ---- fees ---- */
+  .gas-registration .fee-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;align-items:stretch;padding-top:.8rem;}
+  .gas-registration .fee-card{
+    position:relative;display:flex;flex-direction:column;gap:1.1rem;
+    border:1px solid var(--hairline);border-radius:var(--radius-card);padding:clamp(1.4rem,2.4vw,1.9rem);
+    background:var(--panel);
+    transition:translate .45s var(--ease),background-color .3s,border-color .3s,box-shadow .45s var(--ease);
+  }
+  .gas-registration a.fee-card:hover{translate:0 -4px;background:var(--panel-hover);border-color:var(--hairline-strong);box-shadow:0 22px 40px -28px rgba(0,0,0,.7);}
+  .gas-registration .fee-card.is-featured{border-color:var(--brass-dim);background:var(--brass-wash);}
+  .gas-registration a.fee-card.is-featured:hover{border-color:var(--brass);background:rgba(227,190,122,.1);}
+  .gas-registration .fee-card h3{font-size:1.3rem;line-height:1.25;}
+  /* sits on the card's top edge so every card's title and price line up */
+  .gas-registration .fee-tag{
+    position:absolute;top:0;left:clamp(1.4rem,2.4vw,1.9rem);translate:0 -50%;
+    font-size:.78rem;font-weight:600;letter-spacing:.02em;line-height:1.4;color:var(--ink);background:var(--brass);
+    border-radius:100px;padding:.2rem .7rem;white-space:nowrap;
+  }
+  .gas-registration .fee-price{
+    display:flex;align-items:baseline;gap:.45rem;margin-top:.2rem;
+    font-family:"Newsreader",Georgia,serif;color:var(--brass-soft);
+    font-variant-numeric:lining-nums tabular-nums;
+  }
+  .gas-registration .fee-price .cur{font-size:1.05rem;font-weight:500;letter-spacing:.04em;color:var(--brass);}
+  .gas-registration .fee-price .amt-num{font-size:clamp(2.5rem,3.4vw,3rem);font-weight:500;line-height:1;letter-spacing:-.02em;}
+  .gas-registration .fee-sub{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .55rem;font-size:.95rem;color:var(--mist);font-variant-numeric:tabular-nums;}
+  .gas-registration .badge-early{
+    display:inline-flex;align-items:center;font-size:.78rem;font-weight:600;letter-spacing:.02em;
+    color:var(--brass-soft);border:1px solid var(--brass-dim);border-radius:100px;padding:.12rem .6rem;white-space:nowrap;
+  }
+  .gas-registration .fee-card .btn{margin-top:auto;width:100%;}
+  .gas-registration .fee-card:not(.is-featured) .btn-line{border-color:var(--hairline-strong) !important;}
+  .gas-registration a.fee-card:hover .btn svg{translate:3px 0;}
+  .gas-registration a.fee-card:hover .btn-line{border-color:var(--brass) !important;color:var(--brass-soft) !important;}
+  .gas-registration a.fee-card.is-featured:hover .btn-gold{background:var(--brass-soft) !important;}
+
+  /* workshop add-on: a wide row under the cards, clearly optional */
+  .gas-registration .fee-addon{
+    display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:1rem 2rem;margin-top:1.25rem;
+    border:1px solid var(--hairline);border-radius:var(--radius-card);padding:1.25rem clamp(1.4rem,2.4vw,1.9rem);
+    background:transparent;transition:background-color .3s,border-color .3s;
+  }
+  .gas-registration a.fee-addon:hover{background:var(--panel);border-color:var(--hairline-strong);}
+  .gas-registration .fee-addon-label{display:block;font-size:.88rem;color:var(--mist);margin-bottom:.15rem;}
+  .gas-registration .fee-addon-title{display:block;font-family:"Newsreader",Georgia,serif;font-size:1.25rem;line-height:1.3;}
+  .gas-registration .fee-addon .fee-price .amt-num{font-size:1.9rem;}
+  .gas-registration .fee-addon .btn{min-height:44px;}
+  .gas-registration a.fee-addon:hover .btn-line{border-color:var(--brass) !important;color:var(--brass-soft) !important;}
+  .gas-registration a.fee-addon:hover .btn svg{translate:3px 0;}
+
+  /* small print + the onsite-only rate */
+  .gas-registration .fee-foot{
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem 3rem;margin-top:2rem;padding-top:1.4rem;
+    border-top:1px solid var(--hairline);font-size:.95rem;color:var(--mist);
+  }
+  .gas-registration .fee-foot strong{color:var(--text);font-weight:600;}
+  .gas-registration .fee-foot .onsite{font-variant-numeric:tabular-nums;}
+
+  /* ---- benefits: editorial list ---- */
+  .gas-registration .benefits-layout{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(2rem,6vw,6rem);align-items:start;}
+  .gas-registration .benefits-intro{position:sticky;top:7rem;}
+  .gas-registration .benefits-intro h2{font-size:var(--fs-display-2);max-width:13ch;}
+  .gas-registration .benefits-lede{
+    margin-top:1.4rem;max-width:32ch;font-family:"Newsreader",Georgia,serif;font-style:italic;
+    font-size:1.25rem;line-height:1.5;color:var(--brass-soft);
+  }
+  .gas-registration .benefit-row{padding-block:clamp(1.6rem,3vw,2.2rem);border-top:1px solid var(--hairline);}
+  .gas-registration .benefit-row:last-child{border-bottom:1px solid var(--hairline);}
+  .gas-registration .benefit-row h3{font-size:clamp(1.35rem,1.8vw,1.6rem);margin-bottom:.6rem;}
+  .gas-registration .benefit-row p{color:var(--mist);max-width:56ch;}
+  .gas-registration .benefit-row--featured{
+    border:1px solid var(--brass-dim);border-radius:var(--radius-card);background:var(--brass-wash);
+    padding-inline:clamp(1.2rem,2.5vw,1.8rem);margin-block:.75rem;
+  }
+  .gas-registration .benefit-row--featured + .benefit-row{border-top:none;}
+  .gas-registration .benefit-row--featured:last-child{border-bottom:1px solid var(--brass-dim);}
+  .gas-registration .benefit-row--featured .badge-early{margin-bottom:.8rem;}
+
+  /* ---- cancellation policy: three-step timeline ---- */
+  .gas-registration .policy-steps{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.5rem,3vw,2.5rem);}
+  .gas-registration .policy-steps::before{content:"";position:absolute;left:0;right:0;top:7px;height:1px;background:var(--hairline-strong);}
+  .gas-registration .policy-step{position:relative;padding-top:2.2rem;}
+  .gas-registration .policy-step::before{content:"";position:absolute;top:0;left:0;width:15px;height:15px;border-radius:50%;background:var(--brass);box-shadow:0 0 0 5px var(--ink);}
+  .gas-registration .policy-step--none::before{background:var(--ink);border:1.5px solid var(--brass-soft);}
+  .gas-registration .policy-when{display:block;margin-bottom:.5rem;font-family:"Newsreader",Georgia,serif;font-size:1.4rem;line-height:1.25;color:var(--brass-soft);}
+  .gas-registration .policy-what{max-width:32ch;}
+  .gas-registration .policy-foot{margin-top:clamp(2rem,4vw,2.8rem);padding-top:1.3rem;border-top:1px solid var(--hairline);color:var(--mist);max-width:72ch;}
+  .gas-registration .policy-foot a{color:var(--brass-soft);text-decoration:underline;text-decoration-color:var(--brass-dim);text-underline-offset:3px;}
+  .gas-registration .policy-foot a:hover{text-decoration-color:var(--brass-soft);}
+
+  /* ---- closing CTA ---- */
+  .gas-registration .cta-panel{
+    display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(1.8rem,4vw,3.5rem);align-items:center;
+    border:1px solid var(--brass-dim);border-radius:18px;padding:clamp(1.8rem,4vw,3.4rem);background:var(--brass-wash);
+  }
+  .gas-registration .cta-panel h2{font-size:var(--fs-display-2);}
+  .gas-registration .cta-panel .event-meta{margin-top:1rem;}
+  .gas-registration .cta-copy > p:last-child{margin-top:1.1rem;color:var(--mist);max-width:56ch;}
+  .gas-registration .cta-actions{display:flex;flex-direction:column;gap:.85rem;}
+  .gas-registration .cta-contact-note{color:var(--mist);font-size:.95rem;margin-top:.2rem;text-align:center;}
+
+  @media (max-width:980px){
+    .gas-registration .fee-grid{grid-template-columns:1fr 1fr;}
+    .gas-registration .fee-grid .fee-card.is-featured{grid-column:1 / -1;}
+    .gas-registration .benefits-layout{grid-template-columns:1fr;}
+    .gas-registration .benefits-intro{position:static;}
+    .gas-registration .benefits-intro h2,.gas-registration .benefits-lede{max-width:none;}
+    .gas-registration .cta-panel{grid-template-columns:1fr;}
+  }
+  @media (max-width:760px){
+    .gas-registration .event-meta{flex-direction:column;align-items:flex-start;gap:.1rem;}
+    .gas-registration .event-meta span + span::before{display:none;}
+    .gas-registration .hero-actions .btn{flex:1 1 100%;}
+    .gas-registration .hero-actions .deadline{margin-left:0;}
+    .gas-registration .fee-grid{grid-template-columns:1fr;}
+    .gas-registration .fee-addon{grid-template-columns:1fr;gap:.9rem;}
+    .gas-registration .fee-addon .btn{width:100%;}
+    .gas-registration .fee-grid{gap:1.6rem;}
+    .gas-registration .fee-foot{grid-template-columns:1fr;}
+    .gas-registration .policy-steps{grid-template-columns:1fr;}
+    .gas-registration .policy-steps::before{left:7px;right:auto;top:0;bottom:0;width:1px;height:auto;}
+    .gas-registration .policy-step{padding-top:0;padding-left:2.3rem;}
+    .gas-registration .policy-what{max-width:none;}
+  }
+
+  /* ---- entrance + reveal motion ---- */
+  @keyframes gasRise{from{opacity:0;translate:0 22px;}to{opacity:1;translate:0 0;}}
+  .gas-registration .page-header .wrap > *{animation:gasRise 1s var(--ease) both;}
+  .gas-registration .page-header .wrap > :nth-child(2){animation-delay:.08s;}
+  .gas-registration .page-header .wrap > :nth-child(3){animation-delay:.16s;}
+  .gas-registration .page-header .wrap > :nth-child(4){animation-delay:.24s;}
+  .gas-registration .page-header .wrap > :nth-child(5){animation-delay:.32s;}
+  .gas-registration .reveal{opacity:0;translate:0 28px;transition:opacity .9s var(--ease),translate .9s var(--ease);transition-delay:var(--d,0s);}
+  .gas-registration .reveal.is-in{opacity:1;translate:0 0;}
+</style>
+
+<canvas class="gas-particles" aria-hidden="true"></canvas>
+
+<!-- ============ HERO ============ -->
+<section class="section page-header" id="RegHero">
+  <div class="page-header-media" aria-hidden="true">
+    <img src="https://gulfaortasummit.com/wp-content/uploads/2026/08/2025-Event-Image-2.webp" alt="" loading="eager" fetchpriority="high" data-fallback="hero">
+    <div class="scrim"></div>
+  </div>
+  <div class="wrap">
+    <h1>Join the Global Aortic &amp; Cardiovascular Community.</h1>
+    <p class="event-meta"><span>29–31 January 2027</span><span>Jumeirah Emirates Towers, Dubai</span></p>
+    <p class="intro">Secure your place at the Gulf Aorta Summit 2027, an international scientific platform bringing together distinguished global faculty, leading specialists, and innovators in aortic, cardiovascular, and vascular medicine. Experience world-class scientific exchange, advanced clinical insights, emerging technologies, and meaningful professional connections within an exceptional international community.</p>
+    <div class="hero-actions">
+      <a class="btn btn-gold" href="#RegFees">Become an Official GAS Member<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="btn btn-line" href="mailto:info@gulfaortasummit.com?subject=GAS%202027%20—%20Registration%20Enquiry">Ask a Question</a>
+      <span class="deadline"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.2" stroke="currentColor" stroke-width="1.4"/><path d="M8 4.7V8l2.2 1.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span data-earlybird-note>Early Bird ends 13 December 2026</span></span>
+    </div>
+    <p class="hero-tagline">Your Registration. Your Recognition. Your Global Network.</p>
+  </div>
+</section>
+
+<!-- ============ FEES ============ -->
+<section class="section" id="RegFees">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Choose the category that fits you.</h2>
+      <p>Every registration covers full three-day access to the scientific programme, exhibition and poster area, including coffee breaks and refreshments.</p>
+    </div>
+
+    <div class="fee-grid">
+      <a class="fee-card is-featured" data-regular="740" href="https://ae.sajilni.com/event/page.html?id=323&amp;accessToken=1d211b57be9b5a0&amp;autoBuyClick=1" target="_blank" rel="noreferrer noopener">
+        <span class="fee-tag">Most registrations</span>
+        <h3>Physicians / Doctors</h3>
+        <p class="fee-price"><span class="cur">AED</span><span class="amt-num">541</span></p>
+        <p class="fee-sub"><span class="badge-early">Early Bird</span><span>AED 740 from 14 Dec 2026</span></p>
+        <span class="btn btn-gold">Register<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+      <a class="fee-card" data-regular="604" href="https://ae.sajilni.com/event/page.html?id=323&amp;accessToken=1b25b5efb42bbdc&amp;autoBuyClick=1" target="_blank" rel="noreferrer noopener">
+        <h3>Health Professional</h3>
+        <p class="fee-price"><span class="cur">AED</span><span class="amt-num">462</span></p>
+        <p class="fee-sub"><span class="badge-early">Early Bird</span><span>AED 604 from 14 Dec 2026</span></p>
+        <span class="btn btn-line">Register<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+      <a class="fee-card" href="https://ae.sajilni.com/event/page.html?id=323&amp;accessToken=c25b5f02b67386&amp;autoBuyClick=1" target="_blank" rel="noreferrer noopener">
+        <h3>Nurses / Students / Residents</h3>
+        <p class="fee-price"><span class="cur">AED</span><span class="amt-num">347</span></p>
+        <p class="fee-sub">Regular fee</p>
+        <span class="btn btn-line">Register<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+    </div>
+
+    <a class="fee-addon" href="https://ae.sajilni.com/event/page.html?id=323&amp;accessToken=2425b5ef609dc81&amp;autoBuyClick=1" target="_blank" rel="noreferrer noopener">
+      <span>
+        <span class="fee-addon-label">Optional hands-on workshop · 29 January 2027 · booked separately</span>
+        <span class="fee-addon-title">Thoracic Ultrasound &amp; Procedures</span>
+      </span>
+      <span class="fee-price"><span class="cur">AED</span><span class="amt-num">1,995</span></span>
+      <span class="btn btn-line">Book the workshop<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </a>
+
+    <div class="fee-foot">
+      <p>All rates are in UAE Dirhams (AED) and include 5% VAT. Early Bird pricing runs 23 Nov – 13 Dec 2026. Registration fee is waived for invited speakers.</p>
+      <p class="onsite"><strong>Physicians (Onsite): AED 1,103.</strong> Payable onsite — not available online.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BENEFITS ============ -->
+<section class="section" id="RegBenefits">
+  <div class="wrap benefits-layout">
+    <div class="benefits-intro">
+      <h2>What your registration unlocks.</h2>
+      <p class="benefits-lede">Registering isn't just a ticket — it's standing in Dubai as part of the community shaping where aortic and cardiovascular care goes next.</p>
+    </div>
+    <div class="benefits-list">
+      <div class="benefit-row">
+        <h3>Global Networking &amp; Scientific Presence</h3>
+        <p>Connect with internationally renowned experts, exchange clinical expertise, and gain opportunities to present your scientific work on a global platform.</p>
+      </div>
+      <div class="benefit-row">
+        <h3>International CME Accreditation</h3>
+        <p>Earn accredited Continuing Medical Education (CME) credits and advance your professional development.</p>
+      </div>
+      <div class="benefit-row benefit-row--featured">
+        <span class="badge-early">Most sought after</span>
+        <h3>International Fellowship Opportunities</h3>
+        <p>Selected abstract presenters may qualify for exclusive international aortic fellowship opportunities at leading vascular centres in Germany and Egypt, offering valuable clinical exposure and professional advancement.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CANCELLATION & REFUND ============ -->
+<section class="section" id="RegPolicy">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Cancellation and refund policy.</h2>
+    </div>
+    <ol class="policy-steps">
+      <li class="policy-step">
+        <span class="policy-when">30 days or more before the event</span>
+        <p class="policy-what">Your registration fee is refunded, less a 30% administration charge.</p>
+      </li>
+      <li class="policy-step policy-step--none">
+        <span class="policy-when">Under 30 days, or a no-show</span>
+        <p class="policy-what">Not eligible for a refund.</p>
+      </li>
+      <li class="policy-step">
+        <span class="policy-when">After the event</span>
+        <p class="policy-what">Approved refunds are processed one month after the summit closes.</p>
+      </li>
+    </ol>
+    <p class="policy-foot">Cancellations must be sent in writing to <a href="mailto:info@gulfaortasummit.com">info@gulfaortasummit.com</a>. Everyone attending must register and pay the registration fee, except invited speakers, whose fee is waived.</p>
+  </div>
+</section>
+
+<!-- ============ CLOSING CTA ============ -->
+<section class="section cta-band" id="RegCta">
+  <div class="wrap">
+    <div class="cta-panel">
+      <div class="cta-copy">
+        <h2>Explore. Connect. Advance.</h2>
+        <p class="event-meta"><span>29–31 January 2027</span><span>Jumeirah Emirates Towers, Dubai</span></p>
+        <p>Be part of an international gathering of distinguished faculty, innovative technologies, and leading minds shaping the future of aortic and cardiovascular care. Discover the full scientific programme, faculty announcements, and registration updates through the official GAS website and social media platforms.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-gold" href="#RegFees">Choose your registration<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="btn btn-line" href="mailto:info@gulfaortasummit.com?subject=GAS%202027%20—%20Registration%20Enquiry">Email the GAS team</a>
+        <p class="cta-contact-note">For registration assistance and further information, our GAS team is available 24/7.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- Hero parallax — plain vanilla JS, no external library/CDN. Runs as a
+     self-sustaining requestAnimationFrame loop (via IntersectionObserver to
+     start/stop it) rather than only reacting to 'scroll' events, so it isn't
+     affected by "delay JS until first interaction" caching/perf plugins
+     (WP Rocket, LiteSpeed, Perfmatters, FlyingPress, etc.) that can attach
+     listeners late and miss the very first scroll gesture that would have
+     triggered them. Re-queries the image/content elements each frame instead
+     of caching a single reference, so a lazy-load library swapping the <img>
+     node can't leave the loop pointing at a stale element. -->
+<script>
+(function(){
+  function getHero(){ return document.querySelector('.gas-registration .page-header'); }
+
+  var running = false;
+
+  function frame(){
+    var hero = getHero();
+    var img = hero && hero.querySelector('.page-header-media img');
+    var content = hero && hero.querySelector('.wrap');
+    if (!hero || !img || !content) { running = false; return; }
+
+    var rect = hero.getBoundingClientRect();
+    var inView = rect.bottom > 0 && rect.top < window.innerHeight;
+    if (inView) {
+      var progress = Math.max(0, -rect.top);
+      img.style.setProperty('translate', '0 ' + (progress * 0.35) + 'px', 'important');
+      img.style.setProperty('scale', '-1 1', 'important');
+      content.style.setProperty('translate', '0 ' + (progress * 0.16) + 'px', 'important');
+      content.style.opacity = String(Math.max(0, 1 - progress / (rect.height * 0.75)));
+    }
+    requestAnimationFrame(frame);
+  }
+
+  function start(){
+    if (running) return;
+    running = true;
+    requestAnimationFrame(frame);
+  }
+
+  var hero = getHero();
+  if (!hero) return;
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function(entries){
+      if (entries[0].isIntersecting) start();
+    }, { rootMargin: '200px 0px' }).observe(hero);
+  } else {
+    start();
+  }
+})();
+
+// Scroll-in reveals. Each group's items are staggered by its delay step.
+// Only items below the fold are hidden, so a late-running script can't make
+// visible content blink. Each scroll, any hidden item whose top has come
+// above 92% of the viewport is revealed — including items you jumped past
+// (e.g. via an anchor link), so nothing is ever left invisible. Once an item
+// has animated in, the classes are removed so its own hover styles apply.
+(function(){
+  var root = document.querySelector('.gas-registration');
+  if (!root) return;
+  var GROUPS = [
+    ['.section-head, .benefits-intro, .fee-foot, .policy-foot, .cta-panel', 0],
+    ['.benefit-row', 0.1],
+    ['.fee-card, .fee-addon', 0.08],
+    ['.policy-step', 0.12]
+  ];
+
+  var pending = [];
+  GROUPS.forEach(function(group){
+    root.querySelectorAll(group[0]).forEach(function(el, i){
+      if (el.getBoundingClientRect().top < window.innerHeight) return;
+      el.style.setProperty('--d', (i * group[1]) + 's');
+      el.classList.add('reveal');
+      pending.push(el);
+    });
+  });
+  if (!pending.length) return;
+
+  var ticking = false;
+  function sweep(){
+    ticking = false;
+    var line = window.innerHeight * 0.92;
+    pending = pending.filter(function(el){
+      if (el.getBoundingClientRect().top > line) return true;
+      el.classList.add('is-in');
+      setTimeout(function(){
+        el.classList.remove('reveal', 'is-in');
+        el.style.removeProperty('--d');
+      }, 1500);
+      return false;
+    });
+    if (!pending.length) {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    }
+  }
+  function onScroll(){
+    if (!ticking) { ticking = true; requestAnimationFrame(sweep); }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  requestAnimationFrame(sweep);
+})();
+
+// Early Bird state. The page ships showing Early Bird pricing; this keeps it
+// honest by the visitor's clock (deadline = end of 13 Dec 2026, Dubai time):
+//  - before the deadline: the deadline notes count down the days left;
+//  - after it: Early Bird prices give way to the regular price, the badges
+//    and "then AED …" lines disappear, and the notes say Early Bird has closed.
+// Without JS the static text (correct until 13 Dec) simply stays.
+(function(){
+  var root = document.querySelector('.gas-registration');
+  if (!root) return;
+  var END = Date.parse('2026-12-13T23:59:59+04:00');
+  var now = Date.now();
+  var notes = root.querySelectorAll('[data-earlybird-note]');
+  if (now > END) {
+    root.querySelectorAll('[data-regular]').forEach(function(card){
+      var amt = card.querySelector('.amt-num');
+      if (amt) amt.textContent = card.getAttribute('data-regular');
+      var sub = card.querySelector('.fee-sub');
+      if (sub) sub.textContent = 'Regular fee';
+    });
+    notes.forEach(function(n){ n.textContent = 'Early Bird has closed. Regular rates apply.'; });
+    root.classList.add('is-earlybird-closed');
+    return;
+  }
+  // whole calendar days left, counted on Dubai's date (UTC+4, no DST)
+  var dubaiToday = Math.floor((now + 4 * 3600000) / 86400000);
+  var dubaiEnd = Math.floor((END + 4 * 3600000) / 86400000);
+  var days = dubaiEnd - dubaiToday;
+  var left = days <= 0 ? 'ends today' : days === 1 ? 'ends tomorrow' : days + ' days left';
+  notes.forEach(function(n){ n.textContent = days <= 1 ? 'Early Bird ' + left + ', 13 December 2026' : 'Early Bird ends 13 December 2026 · ' + left; });
+})();
+
+// Ambient particles: a few dozen small gold and white specks drifting slowly
+// upward, twinkling softly and shifting a little with scroll (larger specks
+// shift more, which gives some depth). Only draws while the widget is on
+// screen, and is clipped to the widget so it stays off the header/footer.
+(function(){
+  var root = document.querySelector('.gas-registration');
+  var canvas = root && root.querySelector('.gas-particles');
+  if (!canvas || !canvas.getContext) return;
+  var ctx = canvas.getContext('2d');
+  var dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var W = 0, H = 0, parts = [], lastScroll = window.scrollY;
+
+  function resize(){
+    W = window.innerWidth; H = window.innerHeight;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function spawn(p, anywhere){
+    p.x = Math.random() * W;
+    p.y = anywhere ? Math.random() * H : H + 12;
+    p.r = 0.6 + Math.random() * 1.5;
+    p.vy = -(0.08 + Math.random() * 0.22);
+    p.sway = Math.random() * Math.PI * 2;
+    p.alpha = 0.18 + Math.random() * 0.37;
+    p.tw = Math.random() * Math.PI * 2;
+    p.twSpeed = 0.006 + Math.random() * 0.014;
+    p.rgb = Math.random() < 0.7 ? '227,190,122' : '244,246,248';
+    return p;
+  }
+
+  resize();
+  var count = W < 700 ? 22 : 42;
+  for (var i = 0; i < count; i++) parts.push(spawn({}, true));
+  window.addEventListener('resize', resize);
+
+  function frame(){
+    var rect = root.getBoundingClientRect();
+    var scrollDelta = window.scrollY - lastScroll;
+    lastScroll = window.scrollY;
+
+    if (rect.bottom > 0 && rect.top < H) {
+      canvas.style.clipPath = 'inset(' + Math.max(0, rect.top) + 'px 0 ' + Math.max(0, H - rect.bottom) + 'px 0)';
+      ctx.clearRect(0, 0, W, H);
+      for (var i = 0; i < parts.length; i++) {
+        var p = parts[i];
+        p.sway += 0.01;
+        p.tw += p.twSpeed;
+        p.x += Math.sin(p.sway) * 0.15;
+        p.y += p.vy - scrollDelta * p.r * 0.12;
+        if (p.y < -12) spawn(p, false);
+        else if (p.y > H + 14) { spawn(p, false); p.y = -10; }
+        if (p.x < -12) p.x = W + 10; else if (p.x > W + 12) p.x = -10;
+
+        var a = p.alpha * (0.6 + 0.4 * Math.sin(p.tw));
+        ctx.fillStyle = 'rgba(' + p.rgb + ',' + (a * 0.16) + ')';
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 3.2, 0, 6.2832); ctx.fill();
+        ctx.fillStyle = 'rgba(' + p.rgb + ',' + a + ')';
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.2832); ctx.fill();
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
