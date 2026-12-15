@@ -167,6 +167,25 @@
   .gas-home .outcome .idx{font-family:"IBM Plex Mono";font-size:.68rem;color:var(--brass-ink);}
   .gas-home .outcome h4{font-family:"IBM Plex Sans";font-weight:600;font-size:.98rem;margin-top:.6rem;}
   .gas-home .outcome p{color:var(--mist);font-size:.88rem;margin-top:.5rem;}
+  /* ---- GAS video (end of the "Why attend" section) ---- */
+  .gas-home .gas-video{position:relative;margin-top:clamp(2rem,4vw,3rem);border-radius:14px;overflow:hidden;background:var(--ink);aspect-ratio:16/9;
+    box-shadow:0 24px 48px -32px rgba(0,26,63,.55);}
+  .gas-home .gas-video video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:var(--ink);}
+  .gas-home .gas-video.is-playing video{object-fit:contain;}
+  .gas-home .gas-video-play{
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(180deg,rgba(0,26,63,0) 40%,rgba(0,26,63,.35) 100%);
+    border:0;padding:0;margin:0;cursor:pointer;color:var(--ink);
+  }
+  .gas-home .gas-video-play span{
+    width:clamp(64px,8vw,88px);height:clamp(64px,8vw,88px);border-radius:50%;background:var(--brass);
+    display:grid;place-items:center;box-shadow:0 12px 30px -10px rgba(0,0,0,.5);
+    transition:transform .3s,background .25s;
+  }
+  .gas-home .gas-video-play svg{width:34%;height:34%;margin-left:8%;}
+  .gas-home .gas-video-play:hover span{background:var(--brass-soft);transform:scale(1.06);}
+  .gas-home .gas-video-play:focus-visible span{outline:2px solid var(--on-ink);outline-offset:4px;}
+  .gas-home .gas-video.is-playing .gas-video-play{display:none;}
   .gas-home .feature-block{
     display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,3vw,2.5rem);align-items:stretch;
   }
@@ -432,6 +451,10 @@
         </div>
       </div>
     </div>
+    <div class="gas-video reveal">
+      <video src="https://gulfaortasummit.com/wp-content/uploads/2026/12/Gulf-Aorta-Video.mp4" poster="https://gulfaortasummit.com/wp-content/uploads/2026/12/GulfAorta-Video-Cover.jpg" preload="none" playsinline aria-label="Gulf Aorta Summit video"></video>
+      <button type="button" class="gas-video-play" aria-label="Play the Gulf Aorta Summit video"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L7.5 3.64A1 1 0 0 0 6 4.5z"/></svg></span></button>
+    </div>
   </div>
 </section>
 
@@ -667,6 +690,17 @@
   }
   document.querySelectorAll('.gas-home .collab-tile img').forEach(function(img){
     if(img.complete&&img.naturalWidth)gasTrimLogo(img);else img.addEventListener('load',function(){gasTrimLogo(img);});
+  });
+
+  // homepage video: show the cover with a play button; on click, start the
+  // video and hand over to the browser's own controls
+  document.querySelectorAll('.gas-home .gas-video').forEach(function(box){
+    var v=box.querySelector('video'),b=box.querySelector('.gas-video-play');
+    if(!v||!b)return;
+    b.addEventListener('click',function(){
+      box.classList.add('is-playing');v.controls=true;
+      var p=v.play();if(p&&p.catch)p.catch(function(){});
+    });
   });
 
   // hero slider: two slides (headline / GAS 2027 logo) sharing the same
