@@ -15,7 +15,7 @@
   live site forces `transform:none !important` on images.
 
   EARLY BIRD: the page ships showing Early Bird prices. A small script
-  switches every card to its regular price after 13 Dec 2026 (Dubai time)
+  switches every card to its regular price after 31 Dec 2026 (Dubai time)
   and counts down the days until then, so the page never shows an expired
   rate. The regular price for each card lives in its data-regular attribute.
 
@@ -286,7 +286,7 @@
     <div class="hero-actions">
       <a class="btn btn-gold" href="#RegFees">Become an Official GAS Member<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <a class="btn btn-line" href="mailto:info@gulfaortasummit.com?subject=GAS%202027%20—%20Registration%20Enquiry">Ask a Question</a>
-      <span class="deadline"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.2" stroke="currentColor" stroke-width="1.4"/><path d="M8 4.7V8l2.2 1.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span data-earlybird-note>Early Bird ends 13 December 2026</span></span>
+      <span class="deadline"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.2" stroke="currentColor" stroke-width="1.4"/><path d="M8 4.7V8l2.2 1.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span data-earlybird-note>Early Bird ends 31 December 2026</span></span>
     </div>
     <p class="hero-tagline">Your Registration. Your Recognition. Your Global Network.</p>
   </div>
@@ -305,13 +305,13 @@
         <span class="fee-tag">Most registrations</span>
         <h3>Physicians / Doctors</h3>
         <p class="fee-price"><span class="cur">AED</span><span class="amt-num">541</span></p>
-        <p class="fee-sub"><span class="badge-early">Early Bird</span><span>AED 740 from 14 Dec 2026</span></p>
+        <p class="fee-sub"><span class="badge-early">Early Bird</span><span>AED 740 from 1 Jan 2027</span></p>
         <span class="btn btn-gold">Register<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       </a>
       <a class="fee-card" data-regular="604" href="https://ae.sajilni.com/event/page.html?id=323&amp;accessToken=1b25b5efb42bbdc&amp;autoBuyClick=1" target="_blank" rel="noreferrer noopener">
         <h3>Health Professional</h3>
         <p class="fee-price"><span class="cur">AED</span><span class="amt-num">462</span></p>
-        <p class="fee-sub"><span class="badge-early">Early Bird</span><span>AED 604 from 14 Dec 2026</span></p>
+        <p class="fee-sub"><span class="badge-early">Early Bird</span><span>AED 604 from 1 Jan 2027</span></p>
         <span class="btn btn-line">Register<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       </a>
       <a class="fee-card" href="https://ae.sajilni.com/event/page.html?id=323&amp;accessToken=c25b5f02b67386&amp;autoBuyClick=1" target="_blank" rel="noreferrer noopener">
@@ -332,7 +332,7 @@
     </a>
 
     <div class="fee-foot">
-      <p>All rates are in UAE Dirhams (AED) and include 5% VAT. Early Bird pricing runs 23 Nov – 13 Dec 2026. Registration fee is waived for invited speakers.</p>
+      <p>All rates are in UAE Dirhams (AED) and include 5% VAT. Early Bird pricing runs 23 Nov – 31 Dec 2026. Registration fee is waived for invited speakers.</p>
       <p class="onsite"><strong>Physicians (Onsite): AED 1,103.</strong> Payable onsite — not available online.</p>
     </div>
   </div>
@@ -511,15 +511,15 @@
 })();
 
 // Early Bird state. The page ships showing Early Bird pricing; this keeps it
-// honest by the visitor's clock (deadline = end of 13 Dec 2026, Dubai time):
+// honest by the visitor's clock (deadline = end of 31 Dec 2026, Dubai time):
 //  - before the deadline: the deadline notes count down the days left;
 //  - after it: Early Bird prices give way to the regular price, the badges
 //    and "then AED …" lines disappear, and the notes say Early Bird has closed.
-// Without JS the static text (correct until 13 Dec) simply stays.
+// Without JS the static text (correct until 31 Dec) simply stays.
 (function(){
   var root = document.querySelector('.gas-registration');
   if (!root) return;
-  var END = Date.parse('2026-12-13T23:59:59+04:00');
+  var END = Date.parse('2026-12-31T23:59:59+04:00');
   var now = Date.now();
   var notes = root.querySelectorAll('[data-earlybird-note]');
   if (now > END) {
@@ -538,7 +538,7 @@
   var dubaiEnd = Math.floor((END + 4 * 3600000) / 86400000);
   var days = dubaiEnd - dubaiToday;
   var left = days <= 0 ? 'ends today' : days === 1 ? 'ends tomorrow' : days + ' days left';
-  notes.forEach(function(n){ n.textContent = days <= 1 ? 'Early Bird ' + left + ', 13 December 2026' : 'Early Bird ends 13 December 2026 · ' + left; });
+  notes.forEach(function(n){ n.textContent = days <= 1 ? 'Early Bird ' + left + ', 31 December 2026' : 'Early Bird ends 31 December 2026 · ' + left; });
 })();
 
 // Ambient particles: a few dozen small gold and white specks drifting slowly

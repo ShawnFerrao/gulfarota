@@ -383,20 +383,20 @@
     <div class="section-head">
       <p class="eyebrow">Registration fees</p>
       <h2>Choose the category that fits you.</h2>
-      <p class="kicker">All prices include 5% VAT. Early Bird rates close on 13 December 2026. Every registration covers full three-day access to the scientific programme, exhibition and poster area, including coffee breaks and refreshments. The hands-on workshop is booked separately.</p>
+      <p class="kicker">All prices include 5% VAT. Early Bird rates close on 31 December 2026. Every registration covers full three-day access to the scientific programme, exhibition and poster area, including coffee breaks and refreshments. The hands-on workshop is booked separately.</p>
     </div>
     <div class="fee-grid">
       <a class="fee-card is-featured" data-regular="740" href="https://ae.sajilni.com/event/page.html?id=323&amp;accessToken=1d211b57be9b5a0&amp;autoBuyClick=1" target="_blank" rel="noreferrer noopener">
         <span class="fee-tag">Most registrations</span>
         <h3>Physicians / Doctors</h3>
         <p class="fee-price"><span class="cur">AED</span><span class="amt-num">541</span></p>
-        <p class="fee-sub"><span class="badge-early">Early Bird</span><span>AED 740 from 14 Dec 2026</span></p>
+        <p class="fee-sub"><span class="badge-early">Early Bird</span><span>AED 740 from 1 Jan 2027</span></p>
         <span class="btn btn-gold">Register<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       </a>
       <a class="fee-card" data-regular="604" href="https://ae.sajilni.com/event/page.html?id=323&amp;accessToken=1b25b5efb42bbdc&amp;autoBuyClick=1" target="_blank" rel="noreferrer noopener">
         <h3>Health Professional</h3>
         <p class="fee-price"><span class="cur">AED</span><span class="amt-num">462</span></p>
-        <p class="fee-sub"><span class="badge-early">Early Bird</span><span>AED 604 from 14 Dec 2026</span></p>
+        <p class="fee-sub"><span class="badge-early">Early Bird</span><span>AED 604 from 1 Jan 2027</span></p>
         <span class="btn btn-line">Register<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       </a>
       <a class="fee-card" href="https://ae.sajilni.com/event/page.html?id=323&amp;accessToken=c25b5f02b67386&amp;autoBuyClick=1" target="_blank" rel="noreferrer noopener">
@@ -415,7 +415,7 @@
       <span class="btn btn-line">Book the workshop<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
     </a>
     <p class="fee-onsite"><strong>Physicians (Onsite): AED 1,103.</strong> Payable onsite — not available online.</p>
-    <p class="fee-note">All rates are in UAE Dirhams (AED) and include 5% VAT. Early Bird pricing runs 23 Nov – 13 Dec 2026. Registration fee is waived for invited speakers.</p>
+    <p class="fee-note">All rates are in UAE Dirhams (AED) and include 5% VAT. Early Bird pricing runs 23 Nov – 31 Dec 2026. Registration fee is waived for invited speakers.</p>
   </div>
 </section>
 
@@ -633,11 +633,11 @@
   }
   requestAnimationFrame(frame);
 })();
-// Early Bird on the fee cards: after 13 Dec 2026 (end of day, Dubai time)
+// Early Bird on the fee cards: after 31 Dec 2026 (end of day, Dubai time)
 // each Early Bird card shows its regular price (from data-regular) and
 // "Regular fee", so the page never shows an expired rate.
 (function(){
-  if (Date.now() <= Date.parse('2026-12-13T23:59:59+04:00')) return;
+  if (Date.now() <= Date.parse('2026-12-31T23:59:59+04:00')) return;
   document.querySelectorAll('.gas-registration .fee-card[data-regular]').forEach(function(card){
     var amt = card.querySelector('.amt-num');
     if (amt) amt.textContent = card.getAttribute('data-regular');
